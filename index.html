@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#12263e">
+  <meta name="description" content="Plataforma gratuita e offline de estudos para GCM Salvador 2026/2027. Trilhas, edital, questões, revisão, flashcards, caderno de erros, videoaulas e progresso.">
+  <title>Rumo à GCM Salvador · Plataforma de Estudos</title>
+  <style>/* GCM Salvador • painel de estudos — construído para funcionar sem dependências externas */
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;--nav:#0e182a;--nav2:#142239;--bg:#f4f7fb;--surface:#ffffff;--surface2:#f8fafc;--line:#e6ebf1;--text:#17233a;--text2:#69788f;--accent:#14866e;--accent2:#0d705c;--accentSoft:#e5f5ef;--blue:#3f72d3;--purple:#7861b9;--orange:#bf7b35;--shadow:0 8px 30px rgba(16,38,70,.045);--radius:18px;--smradius:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(25,142,116,.28);outline-offset:2px}svg{flex-shrink:0}.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ico.sm{width:16px;height:16px}.ico.lg{width:24px;height:24px}
+.layout{min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:254px;background:var(--nav);color:#a7b7cc;display:flex;flex-direction:column;z-index:40;border-right:1px solid #192b42}.brand{padding:28px 24px 22px;display:flex;align-items:center;gap:11px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07)}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#19997c,#1368a2);font-size:18px;font-weight:850;letter-spacing:-2px;border-radius:13px;box-shadow:0 6px 20px #0002}.brand b{display:block;font-size:17px;letter-spacing:-.5px;line-height:1.3}.brand span{color:#8ea4bd;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.side-scroll{padding:26px 13px;flex:1;overflow:auto}.nav-title{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#60768f;margin:0 13px 13px;font-weight:800}.nav-button{display:flex;align-items:center;width:100%;gap:13px;padding:12px 14px;border:0;background:none;color:#a7b7cc;border-radius:11px;text-align:left;font-weight:600;margin:1px 0;transition:.15s}.nav-button:hover{color:#fff;background:#1a2b42}.nav-button.active{color:#dffdf1;background:#163c40;box-shadow:inset 3px 0 #32b892}.nav-button.active .ico{color:#40cb9e}.nav-button .nav-number{font-size:10px;margin-left:auto;background:#27394f;border-radius:10px;padding:2px 7px;color:#afc4d2}.side-tip{margin:12px 14px 16px;border-radius:14px;padding:14px;background:linear-gradient(135deg,#1d3552,#1a313a);border:1px solid rgba(255,255,255,.07)}.side-tip .eyebrow{font-size:10px;color:#5de0b5;letter-spacing:.12em;font-weight:800;text-transform:uppercase}.side-tip p{font-size:12px;color:#ccdbeb;margin:8px 0 10px}.side-tip a{font-size:11px;color:#70dcbc;font-weight:800}.sidebar-footer{border-top:1px solid rgba(255,255,255,.07);padding:15px 20px 18px;font-size:11px;color:#8a9bb0}.sidebar-footer strong{color:#cfe0ec;display:block;font-size:12px;margin-bottom:2px}
+.app-main{margin-left:254px;min-height:100vh}.topbar{min-height:80px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:17px 35px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:20}.crumb{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:12px}.crumb .sep{color:#b0bbca}.crumb strong{color:var(--text)}.top-right{display:flex;align-items:center;gap:12px}.date-chip,.icon-btn,.pill{border:1px solid var(--line);border-radius:10px;background:var(--surface);display:inline-flex;align-items:center;gap:8px;padding:9px 12px;color:var(--text2);font-size:12px;font-weight:600}.date-chip{white-space:nowrap}.icon-btn{padding:9px;width:39px;height:39px;justify-content:center;transition:.15s}.icon-btn:hover{background:var(--accentSoft);color:var(--accent)}.avatar{height:38px;width:38px;display:grid;place-items:center;border-radius:12px;background:#d8efe9;color:#11765d;font-weight:850}.mobile-menu{display:none}.content{padding:30px 35px 64px;max-width:1510px;margin:0 auto}.page-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:850}.page-head h1{font-weight:820;font-size:27px;letter-spacing:-.9px;line-height:1.25;margin:5px 0 7px}.page-head p{margin:0;color:var(--text2);font-size:13px;max-width:780px}.page-head .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#12263e,#123e52 56%,#135c59);padding:32px 37px;min-height:222px;border-radius:21px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 15px 35px #102b4526;color:#fff}.hero:before{content:"";position:absolute;right:10%;top:-160px;width:360px;height:360px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 60px #ffffff08,0 0 0 130px #ffffff06;pointer-events:none}.hero-copy,.hero-count{position:relative;z-index:1}.hero .overline{display:inline-flex;align-items:center;gap:8px;background:#ffffff19;border:1px solid #ffffff25;padding:5px 11px;border-radius:30px;font-size:11px;font-weight:750;color:#bde8e5}.hero h2{font-size:31px;max-width:520px;font-weight:820;line-height:1.18;letter-spacing:-1px;margin:15px 0 10px}.hero p{color:#c8dfeb;max-width:480px;margin:0;font-size:13px}.hero-count{text-align:center;min-width:176px;padding:20px 16px;background:#ffffff16;border:1px solid #ffffff30;border-radius:18px;backdrop-filter:blur(8px)}.hero-count strong{display:block;font-size:51px;line-height:1.1;letter-spacing:-3px}.hero-count span{font-size:11px;color:#d3e7e9;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.hero-count small{display:block;color:#b9d9dc;font-size:11px;margin-top:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0 24px}.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 21px;box-shadow:var(--shadow)}.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.kpi-icon{height:40px;width:40px;display:grid;place-items:center;border-radius:12px;background:#e7f6ef;color:#138b6e}.kpi:nth-child(2) .kpi-icon{background:#ecf0fc;color:#5274d1}.kpi:nth-child(3) .kpi-icon{background:#f5eefd;color:#8265b8}.kpi:nth-child(4) .kpi-icon{background:#fff5e8;color:#c28c4a}.kpi-title{font-size:12px;color:var(--text2);font-weight:650}.kpi-value{font-size:29px;line-height:1.2;letter-spacing:-1px;font-weight:850;margin:5px 0 4px}.kpi-bottom{font-size:11px;color:var(--text2)}.tiny-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 8px;background:#e6f7ef;color:#147b5f;font-weight:750;font-size:10px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);min-width:0}.card + .card{}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.card h3{font-size:17px;font-weight:800;letter-spacing:-.35px;margin:0}.card .subhead{font-size:12px;color:var(--text2);margin:5px 0 0}.card-link{background:none;color:var(--accent);border:0;font-size:12px;font-weight:800;padding:4px}.card-link:hover{text-decoration:underline}.muted{color:var(--text2)}.small{font-size:12px}.tiny{font-size:11px}.separator{height:1px;background:var(--line);margin:18px 0}.flex{display:flex;align-items:center;gap:10px}.flex.between{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.icon-round{border-radius:13px;display:grid;place-items:center;width:43px;height:43px;color:var(--accent);background:var(--accentSoft);flex-shrink:0}
+.progress{width:100%;height:8px;border-radius:10px;background:#eaf0f4;overflow:hidden}.progress>i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#189d78,#47c8a4);transition:width .3s}.progress.sm{height:6px}.subject-row{padding:13px 0}.subject-row:not(:last-child){border-bottom:1px solid var(--line)}.subject-name{font-weight:750;font-size:13px}.subject-note{font-size:11px;color:var(--text2)}.subject-row .progress{margin-top:10px}.subject-color{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:8px}.subject-color.port{background:#617ad4}.subject-color.info{background:#8a79c3}.subject-color.adm{background:#209e83}.subject-color.esp{background:#e1a854}
+.task{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:var(--surface);transition:.2s}.task:hover{border-color:#b4dad1;background:#fcfffd}.task-icon{width:35px;height:35px;display:grid;place-items:center;color:var(--accent);background:var(--accentSoft);border-radius:10px}.task strong{font-size:12px;display:block}.task p{margin:2px 0 0;color:var(--text2);font-size:11px}.task .task-action{margin-left:auto;white-space:nowrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;background:var(--accent);color:white;padding:11px 16px;font-size:12px;font-weight:800;line-height:1.2;transition:.15s}.btn:hover{background:var(--accent2);transform:translateY(-1px)}.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--line)}.btn.secondary:hover{background:var(--surface2)}.btn.soft{background:var(--accentSoft);color:var(--accent2)}.btn.soft:hover{background:#d6f0e6}.btn.danger{background:#faeeee;color:#b43f3f}.btn.danger:hover{background:#f7dfdf}.btn.sm{padding:8px 10px;font-size:11px}.btn.block{width:100%}.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}.text-link{color:var(--accent);font-weight:800;font-size:12px}.text-link:hover{text-decoration:underline}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;font-size:10px;font-weight:800;background:#edf2f6;color:#5f7187;letter-spacing:.02em;white-space:nowrap}.tag.port{background:#ebeffc;color:#5a6fc1}.tag.info{background:#f0ecfa;color:#8065b4}.tag.adm{background:#e4f4ee;color:#258364}.tag.esp{background:#fff2dc;color:#ad7c32}.tag.review{background:#fff0e9;color:#c06d36}.tag.done{background:#e2f4e9;color:#2f8955}.tag.active{background:#eaf1fc;color:#476eb7}.tag.pending{background:#f0f3f7;color:#768397}
+.filter-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:20px}.filter-button{border:1px solid var(--line);background:var(--surface);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;color:var(--text2)}.filter-button.active{background:var(--accentSoft);border-color:#a1ddc8;color:#137f67}.search{min-width:180px;max-width:410px;flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--surface);color:#8290a0}.search input{width:100%;height:40px;border:none;background:transparent;outline:none;color:var(--text);font-size:12px}.search input::placeholder{color:#9aa8b6}
+.track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.track-card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0;display:flex;flex-direction:column;gap:13px;box-shadow:var(--shadow)}.track-card:hover{border-color:#baded2;box-shadow:0 8px 24px #185e4520}.track-index{display:flex;justify-content:space-between;align-items:center}.track-card h3{font-size:15px;line-height:1.3;margin:0;letter-spacing:-.25px}.track-card p{font-size:11px;color:var(--text2);margin:0;min-height:32px}.track-foot{display:flex;justify-content:space-between;align-items:center;color:var(--text2);font-size:11px}.status-dot{height:8px;width:8px;border-radius:50%;background:#b9c3ce;display:inline-block}.status-dot.completed{background:#15966e}.detail-top{padding:28px;background:linear-gradient(110deg,#f1fbf7,#eaf5f8);border:1px solid #d9eae7;border-radius:18px;margin-bottom:18px}.detail-top h2{font-size:25px;letter-spacing:-.5px;margin:8px 0 5px}.detail-top p{margin:0;color:#567279;max-width:730px}.learning-tip{background:#f1f8f6;border-left:3px solid var(--accent);padding:13px 17px;border-radius:0 11px 11px 0;color:#3b6860;font-size:12px}.topic-item{display:flex;align-items:flex-start;gap:14px;padding:15px 0;border-top:1px solid var(--line)}.topic-item:first-child{border-top:0}.topic-item .topic-desc{margin:4px 0 6px;color:var(--text2);font-size:12px}.topic-item .topic-id{font-family:monospace;font-size:10px;font-weight:800;color:var(--text2);min-width:36px;margin-top:3px}.topic-item .topic-main{flex:1;min-width:0}.topic-item .status-btn{white-space:nowrap;align-self:center;border:1px solid var(--line);color:var(--text2);background:var(--surface2);border-radius:9px;padding:7px 10px;font-weight:750;font-size:11px}.topic-item .status-btn.done{background:#e7f7ee;color:#167950;border-color:#b9e7d0}.topic-item .status-btn.progressing{background:#e8f2fc;color:#436ea9;border-color:#cbdff4}.topic-item .status-btn:hover{filter:brightness(.97)}.count-line{font-size:12px;color:var(--text2)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:630px}th{text-align:left;font-size:10px;letter-spacing:.07em;text-transform:uppercase;background:var(--surface2);color:var(--text2);padding:14px 17px;border-bottom:1px solid var(--line)}td{padding:13px 17px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--surface2)}.topic-title{font-weight:800}.topic-detail{font-size:11px;color:var(--text2);margin-top:2px}.topic-status{border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:7px 8px;min-width:118px;font-weight:600;font-size:11px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:var(--text2);font-weight:800}.control{border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:42px;padding:10px 12px;color:var(--text);width:100%;outline:none}.control:focus{border-color:#8bcbb8;box-shadow:0 0 0 3px #159d7720}.control::placeholder{color:#a9b4bf}.control.area{min-height:150px;resize:vertical}.note-area{min-height:130px}.form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info-strip{background:#eaf7f1;border:1px solid #cceadf;color:#327463;border-radius:11px;padding:12px 14px;font-size:12px}.warn-strip{background:#fff7e9;border:1px solid #f4dfb8;color:#86642f;border-radius:11px;padding:12px 14px;font-size:12px}
+.question-card{border:1px solid var(--line);padding:24px;border-radius:17px;background:var(--surface);margin-top:16px}.question-counter{display:flex;justify-content:space-between;color:var(--text2);font-size:12px;font-weight:700}.question-card h3{font-size:19px;line-height:1.45;font-weight:760;margin:18px 0 19px;max-width:760px}.option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;width:100%;text-align:left;background:var(--surface);font-size:13px;color:var(--text);cursor:pointer}.option:hover{background:var(--surface2);border-color:#cbded9}.option.selected{background:#e9f7f1;border-color:#4ebc98;box-shadow:0 0 0 1px #4ebc98}.option-letter{flex-shrink:0;display:grid;place-items:center;width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);font-size:11px;font-weight:900}.option.selected .option-letter{background:var(--accent);color:#fff;border-color:var(--accent)}.quiz-pips{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.quiz-pips button{height:24px;min-width:24px;background:#edf1f5;color:#65748a;border:0;border-radius:5px;font-size:10px;font-weight:700}.quiz-pips button.answered{background:#c5e9dc;color:#116b50}.quiz-pips button.current{outline:2px solid #159775;outline-offset:1px}.result-bar{display:flex;height:12px;border-radius:9px;overflow:hidden;background:#ecf0f3}.result-bar i{display:block;background:#2aa17d}.review-answer{padding:16px 0;border-bottom:1px solid var(--line)}.review-answer:last-child{border:0}.review-answer h4{margin:0 0 8px;font-size:13px}.review-answer p{margin:4px 0;font-size:12px;color:var(--text2)}.review-answer .correct{color:#19835f}.review-answer .incorrect{color:#bd4b4b}
+.flashcard{width:100%;min-height:285px;padding:28px;border:1px solid #bbd6d0;border-radius:20px;background:linear-gradient(130deg,#f2fcf8,#f5f9ff);color:var(--text);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:13px;cursor:pointer;transition:transform .18s;box-shadow:0 9px 30px #0959450c}.flashcard:hover{transform:translateY(-2px)}.flashcard .flash-top{font-size:11px;color:var(--accent);font-weight:850;letter-spacing:.13em;text-transform:uppercase}.flashcard .flash-question{font-size:24px;font-weight:820;max-width:600px;line-height:1.35}.flashcard .flash-hint{font-size:12px;color:var(--text2)}.flashcard.revealed{background:linear-gradient(130deg,#e8f9f2,#e8f1f9)}.flashcard.revealed .flash-question{font-size:21px}
+.timer-panel{text-align:center;padding:42px 20px;border-radius:20px;background:linear-gradient(135deg,#152a40,#124d54);color:white}.timer-panel .timer-display{font-size:74px;line-height:1.1;letter-spacing:-3px;font-weight:800;font-variant-numeric:tabular-nums;margin:15px 0 27px}.timer-panel .small{color:#d1e7e5}.timer-panel .btn{background:#fff;color:#145c4f}.timer-panel .btn.secondary{color:white;background:#ffffff1d;border-color:#ffffff40}.timer-panel .btn:hover{transform:none}.timer-presets{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.timer-presets button{background:#ffffff15;border:1px solid #ffffff45;color:#daeeec;border-radius:25px;padding:7px 14px;font-size:11px;font-weight:750}.timer-presets button.active{background:#ffffff;color:#134e49}
+.activity-grid{display:grid;grid-template-columns:repeat(21,1fr);gap:5px}.activity-square{aspect-ratio:1;border-radius:5px;background:#edf1f5;min-width:5px}.activity-square.l1{background:#c3e9db}.activity-square.l2{background:#78ccaa}.activity-square.l3{background:#239a75}.activity-square.l4{background:#157654}.activity-square:hover{outline:1px solid #0c8764}.chart-line{display:flex;align-items:center;gap:12px;margin:12px 0}.chart-line .label{width:140px;font-size:12px;font-weight:700}.chart-line .progress{flex:1}.chart-line .value{width:58px;text-align:right;font-size:12px;font-weight:750}
+.resource{padding:16px;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;gap:13px;background:var(--surface);margin-bottom:9px}.resource .resource-icon{height:40px;width:40px;background:#f0f7f8;border-radius:11px;display:grid;place-items:center;color:#387c8d}.resource a{display:block;font-weight:800;font-size:13px;color:var(--text)}.resource a:hover{color:var(--accent)}.resource small{display:block;color:var(--text2);font-size:11px}.resource .ico.arr{margin-left:auto;color:#8698a7}
+.empty{background:var(--surface2);border:1px dashed #ccd8df;border-radius:13px;padding:33px;text-align:center;color:var(--text2);font-size:12px}.empty .ico{margin-bottom:12px;color:#b1bec9}.toast-area{position:fixed;bottom:24px;right:26px;z-index:100}.toast{margin-top:8px;padding:12px 16px;background:#1e3747;color:white;border-radius:12px;box-shadow:0 10px 40px #0003;max-width:340px;font-size:12px;font-weight:700}.modal-overlay{position:fixed;inset:0;background:rgba(8,22,35,.54);z-index:70;display:flex;align-items:center;justify-content:center;padding:25px}.modal{width:min(520px,100%);background:var(--surface);border-radius:20px;box-shadow:0 16px 70px #0004;padding:26px}.modal h2{font-size:20px;letter-spacing:-.5px}.mobile-overlay{display:none}.footnote{font-size:10px;color:#93a0b0;margin-top:22px}
+/* Escuro opcional */
+body.dark{color-scheme:dark;--bg:#0c1421;--surface:#132134;--surface2:#18293e;--line:#27394a;--text:#eaf0f8;--text2:#9caec1;--accentSoft:#1c403b;--shadow:none}body.dark .topbar{background:rgba(19,33,52,.94)}body.dark .hero{background:linear-gradient(110deg,#173246,#195a57)}body.dark .kpi-icon,body.dark .icon-round{background:#1c403b}body.dark .progress{background:#263950}body.dark .tag{filter:brightness(.85)}body.dark .detail-top{background:linear-gradient(110deg,#163e39,#1d3552);border-color:#28535c}body.dark .detail-top p{color:#a7d0d0}body.dark .learning-tip,body.dark .info-strip{background:#1d3838;border-color:#2c6c5e;color:#b3e1d5}body.dark .warn-strip{background:#372d20;border-color:#5e4a2d;color:#e6d0a9}body.dark .flashcard{background:linear-gradient(120deg,#173c3d,#213853);border-color:#3b6661}body.dark .option.selected{background:#173d35}body.dark .option.selected .option-letter{color:#fff}body.dark .activity-square{background:#243244}body.dark .activity-square.l1{background:#2f6e60}body.dark .activity-square.l2{background:#28846b}body.dark .activity-square.l3{background:#19a17a}body.dark .activity-square.l4{background:#29c998}body.dark .task:hover{background:#193c38}body.dark .btn.soft{background:#215049;color:#b4ecda}body.dark .subject-color{filter:none}
+@media(max-width:1190px){.content{padding:25px}.topbar{padding:15px 25px}.track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-overlay.visible{display:block;position:fixed;inset:0;z-index:35;background:#051522a6}.app-main{margin-left:0}.mobile-menu{display:inline-flex}.grid-main{grid-template-columns:1fr}.content{padding:24px}.topbar{padding:12px 20px}}
+@media(max-width:580px){.content{padding:17px 14px 40px}.topbar{min-height:65px;padding:10px 13px}.date-chip{display:none}.page-head{display:block}.page-head h1{font-size:24px}.page-head .actions{margin-top:12px}.hero{padding:24px 22px;display:block}.hero h2{font-size:26px}.hero-count{margin-top:17px;width:100%;padding:12px 10px;display:flex;align-items:center;justify-content:center;gap:14px}.hero-count strong{font-size:36px}.hero-count span{text-align:left}.hero-count small{display:none}.kpi-grid{gap:9px}.kpi{padding:13px 14px}.kpi-value{font-size:23px}.kpi-top{margin-bottom:10px}.card{padding:17px}.grid2,.grid3,.form-row{grid-template-columns:1fr}.track-grid{grid-template-columns:1fr}.question-card{padding:17px}.question-card h3{font-size:16px}.flashcard .flash-question{font-size:19px}.timer-panel{padding:31px 12px}.timer-panel .timer-display{font-size:57px}.activity-grid{gap:3px}.track-foot{flex-wrap:wrap}.page-head .actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Videoaulas: Biblioteca YouTube */
+.video-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.video-toolbar .control{flex:1;min-width:180px}
+.video-toolbar select{max-width:240px}
+.video-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.video-lesson{border:1px solid var(--line);border-radius:15px;padding:16px;background:var(--surface)}
+.video-lesson h3{font-size:15px;line-height:1.45;margin:9px 0 4px}
+.video-lesson .meta{font-size:11px;color:var(--text2);line-height:1.6}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#e9eff3}
+.video-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.video-actions a,.video-actions button{flex:1;min-width:92px;justify-content:center}
+.video-player-frame{width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;background:#101928}
+.video-searches{display:flex;flex-wrap:wrap;gap:8px}
+.video-searches a{font-size:12px;border:1px solid var(--line);padding:9px 12px;border-radius:9px;text-decoration:none}
+@media(min-width:1200px){.video-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Biblioteca ampliada do YouTube */
+.video-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.video-metrics>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.video-metrics strong{font-size:25px;line-height:1.1;color:var(--text);font-weight:800}
+.video-metrics span{font-size:11px;color:var(--text2)}
+.video-lesson{display:flex;flex-direction:column;min-width:0}
+.video-lesson .meta{margin-top:2px}
+.video-lesson .video-actions{margin-top:auto;padding-top:16px}
+.video-playing{padding:16px;margin:12px 0 22px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
+.video-playing h3{font-size:15px;margin:0 0 12px}
+.video-playing a{color:var(--accent)}
+.video-topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin:13px 0}
+.video-topic-link{display:flex;flex-direction:column;text-decoration:none;gap:5px;padding:12px 13px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-width:0;transition:border-color .15s}
+.video-topic-link:hover{border-color:var(--accent)}
+.video-topic-link strong{font-size:12px;line-height:1.35;color:var(--text)}
+.video-topic-link small{font-size:10px;color:var(--accent);margin-top:auto}
+.topic-video-group{padding:0;border-bottom:1px solid var(--line)}
+.topic-video-group summary{display:flex;cursor:pointer;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;list-style:none}
+.topic-video-group summary::-webkit-details-marker{display:none}
+.topic-video-group summary>b{font-size:13px}
+.topic-video-group summary>span{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:7px}
+.video-add-form{display:grid;grid-template-columns:1.5fr 1.5fr 1fr auto;gap:10px;align-items:end}
+.video-add-form .field{min-width:0}
+.video-delete{font-size:11px;color:#a34646;align-self:flex-end;background:transparent;border:none;cursor:pointer;margin-top:9px}
+@media(max-width:1050px){.video-add-form{grid-template-columns:1fr 1fr}.video-add-form .btn{align-self:end}}
+@media(max-width:580px){.video-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.video-add-form{grid-template-columns:1fr}.video-topic-grid{grid-template-columns:1fr}.video-toolbar select{max-width:none}}
+
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand"><div class="brand-mark">G.</div><div><b>Rumo à GCM</b><span>Salvador · FGV</span></div></div>
+      <div class="side-scroll"></div>
+      <div class="side-tip"><span class="eyebrow">FOCO NA APROVAÇÃO</span><p>Teoria objetiva, questões FGV, revisões e preparação constante até 17/01/2027.</p><a href="https://conhecimento.fgv.br/concursos/pmsguarda2026" target="_blank" rel="noopener noreferrer">Acompanhar FGV →</a></div>
+      <div class="sidebar-footer"><strong>Guarda Civil Municipal</strong>FGV · 17/01/2027</div>
+    </aside>
+    <div class="mobile-overlay" aria-hidden="true"></div>
+    <div class="app-main"><header class="topbar">
+      <div class="flex"><button id="mobile-menu" class="icon-btn mobile-menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" class="ico"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb"><span>Minha preparação</span><span class="sep">/</span><strong id="crumb-current">Visão geral</strong></div></div>
+      <div class="top-right"><div class="date-chip"><svg viewBox="0 0 24 24" class="ico sm"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="today-chip">GCM Salvador</span></div><button id="theme-button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema"></button><div class="avatar" title="Espaço pessoal de estudos">GCM</div></div>
+    </header><main id="page" class="content" aria-live="polite"></main></div>
+  </div>
+  <div class="toast-area" id="toasts" aria-live="polite"></div>
+  <script>const APP_DATA={
+  "topics": [
+    {
+      "id": "P01",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Interpretação de textos argumentativos",
+      "detail": "Métodos de raciocínio, tese, argumentos, inferências e tipologia argumentativa.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P02",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Processos de construção textual",
+      "detail": "Organização das ideias, estrutura dos parágrafos e relações de sentido.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P03",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Progressão textual",
+      "detail": "Continuidade temática e avanço lógico das informações.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P04",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Coesão, coerência e intertextualidade",
+      "detail": "Conectores, referenciação, retomadas, relações entre partes do texto e diálogo entre textos.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P05",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Reescritura de frases",
+      "detail": "Reformulação preservando sentido, correção gramatical e adequação.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P06",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Domínio vocabular",
+      "detail": "Sentido contextual das palavras e escolhas lexicais.",
+      "trackId": "B02"
+    },
+    {
+      "id": "P07",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Estrangeirismos",
+      "detail": "Uso de palavras e expressões estrangeiras no português.",
+      "trackId": "B02"
+    },
+    {
+      "id": "P08",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Classes de palavras",
+      "detail": "Substantivos, adjetivos, artigos, numerais, pronomes, verbos, advérbios, preposições e conjunções.",
+      "trackId": "B02"
+    },
+    {
+      "id": "P09",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Organização sintática e pontuação",
+      "detail": "Estrutura da oração e do período; emprego dos sinais de pontuação.",
+      "trackId": "B02"
+    },
+    {
+      "id": "P10",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Variação linguística",
+      "detail": "Adequação da linguagem às diferentes situações comunicativas.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P11",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Linguagem denotativa e conotativa",
+      "detail": "Sentido literal e figurado.",
+      "trackId": "B01"
+    },
+    {
+      "id": "P12",
+      "subject": "Português",
+      "section": "Português",
+      "title": "Nova ortografia",
+      "detail": "Regras ortográficas vigentes e Acordo Ortográfico.",
+      "trackId": "B02"
+    },
+    {
+      "id": "L01",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Proposições, valor-verdade, negação e conectivos",
+      "detail": "Proposições simples e compostas; conjunção, disjunção, condicional e bicondicional.",
+      "trackId": "B03"
+    },
+    {
+      "id": "L02",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Equivalências lógicas",
+      "detail": "Transformações equivalentes e negações.",
+      "trackId": "B03"
+    },
+    {
+      "id": "L03",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Problemas de raciocínio",
+      "detail": "Relações entre objetos, lugares, pessoas e eventos.",
+      "trackId": "B03"
+    },
+    {
+      "id": "L04",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Diagramas lógicos, tabelas e gráficos",
+      "detail": "Leitura e organização de informações.",
+      "trackId": "B03"
+    },
+    {
+      "id": "L05",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Conjuntos e operações",
+      "detail": "União, interseção, diferença e complemento.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L06",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Números naturais, inteiros, racionais e reais",
+      "detail": "Operações fundamentais.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L07",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Representação na reta",
+      "detail": "Ordenação e localização de números.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L08",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Unidades de medida",
+      "detail": "Distância, massa e tempo.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L09",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Plano cartesiano",
+      "detail": "Representação de pontos e coordenadas.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L10",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Álgebra básica",
+      "detail": "Equações, sistemas e problemas do primeiro grau.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L11",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Porcentagem e proporcionalidade",
+      "detail": "Razões, proporções e variações percentuais.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L12",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Sequências, padrões, PA e PG",
+      "detail": "Reconhecimento de padrões e progressões.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L13",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Juros",
+      "detail": "Juros simples e aplicações básicas.",
+      "trackId": "B04"
+    },
+    {
+      "id": "L14",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Geometria básica",
+      "detail": "Ângulos, polígonos, circunferência, perímetro e área.",
+      "trackId": "B05"
+    },
+    {
+      "id": "L15",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Semelhança e relações métricas",
+      "detail": "Triângulo retângulo e proporcionalidade geométrica.",
+      "trackId": "B05"
+    },
+    {
+      "id": "L16",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Comprimento, área e volume",
+      "detail": "Conversões e cálculo de medidas.",
+      "trackId": "B05"
+    },
+    {
+      "id": "L17",
+      "subject": "RLM",
+      "section": "RLM",
+      "title": "Contagem e probabilidade",
+      "detail": "Princípios de contagem e noções de probabilidade.",
+      "trackId": "B05"
+    },
+    {
+      "id": "I01",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Arquivos digitais",
+      "detail": "Documentos, planilhas, imagens, sons e vídeos; padrões e características.",
+      "trackId": "B06"
+    },
+    {
+      "id": "I02",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Arquivos PDF",
+      "detail": "Características e uso de arquivos PDF.",
+      "trackId": "B06"
+    },
+    {
+      "id": "I03",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Windows 11",
+      "detail": "Janelas, programas, arquivos, menus, ajuda e mecanismos de busca.",
+      "trackId": "B06"
+    },
+    {
+      "id": "I04",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Editores de texto",
+      "detail": "Formatação, configuração de páginas, impressão, tabelas, figuras, cabeçalhos e rodapés.",
+      "trackId": "B07"
+    },
+    {
+      "id": "I05",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Localização e substituição",
+      "detail": "Comandos para localizar e substituir conteúdo.",
+      "trackId": "B07"
+    },
+    {
+      "id": "I06",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Microsoft Word",
+      "detail": "Leitura, gravação, controle de alterações, proteção, objetos, macros e formulários.",
+      "trackId": "B07"
+    },
+    {
+      "id": "I07",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Microsoft Excel",
+      "detail": "Fórmulas, filtros, ordenação, macros, importação, impressão e proteção.",
+      "trackId": "B07"
+    },
+    {
+      "id": "I08",
+      "subject": "Informática",
+      "section": "Informática",
+      "title": "Internet e segurança",
+      "detail": "Navegadores, endereçamento, buscas, upload, download, senhas, criptografia e ameaças.",
+      "trackId": "B08"
+    },
+    {
+      "id": "C01",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Constituição: conceito, classificações e princípios fundamentais",
+      "detail": "Noções constitucionais e princípios fundamentais.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C02",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Direitos e garantias fundamentais",
+      "detail": "Direitos e deveres individuais e coletivos, direitos sociais, nacionalidade, cidadania e direitos políticos.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C03",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Organização político-administrativa",
+      "detail": "União, Estados, Distrito Federal, Municípios e Territórios.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C04",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Administração Pública e servidores",
+      "detail": "Disposições gerais e servidores públicos.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C05",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Poder Judiciário",
+      "detail": "Órgãos, competências e estrutura.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C06",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Conselho Nacional de Justiça",
+      "detail": "Composição e competência do CNJ.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C07",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Funções essenciais à Justiça",
+      "detail": "Ministério Público, advocacia e defensoria pública.",
+      "trackId": "B09"
+    },
+    {
+      "id": "C08",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "LINDB e aplicação da lei",
+      "detail": "Lei no tempo e no espaço, interpretação, analogia, princípios gerais e equidade.",
+      "trackId": "B10"
+    },
+    {
+      "id": "C09",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Pessoas, domicílio e capacidade",
+      "detail": "Pessoas naturais e jurídicas, domicílio, direitos da personalidade e emancipação.",
+      "trackId": "B10"
+    },
+    {
+      "id": "C10",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Bens e bens públicos",
+      "detail": "Classificações dos bens e bens públicos.",
+      "trackId": "B10"
+    },
+    {
+      "id": "C11",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Fatos e negócios jurídicos",
+      "detail": "Negócio jurídico, atos lícitos e ilícitos.",
+      "trackId": "B10"
+    },
+    {
+      "id": "C12",
+      "subject": "Constitucional/Civil",
+      "section": "Constitucional/Civil",
+      "title": "Jurisprudência e súmulas",
+      "detail": "Entendimentos do STF, STJ e TJ-BA ligados aos itens do edital.",
+      "trackId": "B10"
+    },
+    {
+      "id": "D01",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Conceito e fontes do Direito Penal",
+      "detail": "Fontes e fundamentos do Direito Penal.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D02",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Lei penal no tempo e no espaço",
+      "detail": "Interpretação, integração, analogia e princípio da reserva legal.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D03",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Fato típico, conduta, resultado e causalidade",
+      "detail": "Elementos do fato típico.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D04",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Dolo, culpa e preterdolo",
+      "detail": "Modalidades subjetivas da infração.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D05",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Consumação, tentativa e desistência",
+      "detail": "Tentativa, desistência voluntária, arrependimento eficaz e posterior.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D06",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Crime impossível",
+      "detail": "Hipóteses e efeitos.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D07",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Ilicitude e causas excludentes",
+      "detail": "Excludentes de ilicitude.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D08",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Culpabilidade e causas excludentes",
+      "detail": "Noções de culpabilidade.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D09",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Concurso de pessoas, penas e concurso de crimes",
+      "detail": "Participação, penas e medidas de segurança.",
+      "trackId": "B11"
+    },
+    {
+      "id": "D10",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Crimes e leis penais especiais",
+      "detail": "Pessoa, patrimônio, dignidade sexual, honra, fé pública, Administração, ECA, hediondos, tortura, trânsito, ambiente, drogas, desarmamento e outras leis do edital.",
+      "trackId": "B12"
+    },
+    {
+      "id": "D11",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Processo Penal brasileiro e constitucional",
+      "detail": "Sistemas, princípios e aplicação da lei processual.",
+      "trackId": "B13"
+    },
+    {
+      "id": "D12",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Inquérito policial",
+      "detail": "Finalidade e características.",
+      "trackId": "B13"
+    },
+    {
+      "id": "D13",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Processo, procedimento e ação penal",
+      "detail": "Relação jurídica processual, princípios e pretensão punitiva.",
+      "trackId": "B13"
+    },
+    {
+      "id": "D14",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Sujeitos do processo",
+      "detail": "Participantes da relação processual.",
+      "trackId": "B13"
+    },
+    {
+      "id": "D15",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Juizados Especiais",
+      "detail": "Leis 9.099/1995 e 10.259/2001.",
+      "trackId": "B13"
+    },
+    {
+      "id": "D16",
+      "subject": "Penal/Processual Penal",
+      "section": "Penal/Processual Penal",
+      "title": "Prazos, nulidades e jurisprudência",
+      "detail": "Contagem, nulidades e entendimentos dos tribunais superiores.",
+      "trackId": "B13"
+    },
+    {
+      "id": "A01",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Introdução à Administração",
+      "detail": "Definição, importância, história e evolução.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A02",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "PODC",
+      "detail": "Planejamento, Organização, Direção e Controle.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A03",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Teorias da Administração",
+      "detail": "Clássica, relações humanas, comportamental, contingência e abordagens modernas.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A04",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Estruturas organizacionais e cultura",
+      "detail": "Tipos de estrutura, cultura organizacional e seus efeitos.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A05",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Liderança e planejamento estratégico",
+      "detail": "Missão, visão, valores, objetivos, metas e SWOT.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A06",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Recursos Humanos e ética",
+      "detail": "Recrutamento, seleção, treinamento, desempenho, motivação, liderança, ética e responsabilidade social.",
+      "trackId": "B14"
+    },
+    {
+      "id": "A07",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Políticas Públicas: definição e evolução",
+      "detail": "Conceitos fundamentais.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A08",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Ciclo de políticas públicas",
+      "detail": "Agenda, formulação, implementação e avaliação.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A09",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Governança e relações intragovernamentais",
+      "detail": "Capacidades estatais e relações entre órgãos.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A10",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Federalismo e relações Estado-sociedade",
+      "detail": "Coordenação federativa e interação social.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A11",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Análise de políticas intergovernamentais",
+      "detail": "Relações entre níveis de governo.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A12",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Estatística e economia aplicadas",
+      "detail": "Noções de estatística e micro/macro aplicadas a políticas.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A13",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Análise e avaliação de impacto",
+      "detail": "Avaliação de resultados e efeitos.",
+      "trackId": "B15"
+    },
+    {
+      "id": "A14",
+      "subject": "Administração/Políticas Públicas",
+      "section": "Administração/Políticas Públicas",
+      "title": "Análise ex ante/ex post e gestão de riscos",
+      "detail": "Avaliação antes e depois da política e gerenciamento de riscos.",
+      "trackId": "B15"
+    },
+    {
+      "id": "T01",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Relações Humanas e Atendimento",
+      "detail": "Comunicação, apresentação, atenção, cortesia, presteza, eficiência, tolerância, discrição, conduta e trabalho em equipe.",
+      "trackId": "B16"
+    },
+    {
+      "id": "T02",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Noções de Defesa Pessoal",
+      "detail": "Fundamentos de defesa e atuação segura.",
+      "trackId": "B16"
+    },
+    {
+      "id": "T03",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Análise de Riscos e Gestão da Informação",
+      "detail": "Contingências, emergências, crises, sigilo, ameaças e vulnerabilidades.",
+      "trackId": "B16"
+    },
+    {
+      "id": "T04",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Operações de Proteção e Escoltas",
+      "detail": "Proteção pessoal, comitivas, rotas, formações, varredura e controle de público.",
+      "trackId": "B17"
+    },
+    {
+      "id": "T05",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Segurança Física e Patrimonial",
+      "detail": "Áreas críticas, materiais sensíveis, controle de acesso, vigilância e monitoramento.",
+      "trackId": "B17"
+    },
+    {
+      "id": "T06",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Incidentes Críticos e Negociação Operacional",
+      "detail": "Cadeia de comando, isolamento, perímetros, comunicação, escuta ativa e redução de tensão.",
+      "trackId": "B17"
+    },
+    {
+      "id": "T07",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Prevenção e Combate a Incêndio",
+      "detail": "NR-23, extintores, rotas de fuga, abandono e evacuação.",
+      "trackId": "B18"
+    },
+    {
+      "id": "T08",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Condutas do Socorrista",
+      "detail": "Segurança do local, comunicação e APH básico.",
+      "trackId": "B18"
+    },
+    {
+      "id": "T09",
+      "subject": "Área de Atuação",
+      "section": "Área de Atuação",
+      "title": "Serviços de Inteligência",
+      "detail": "Finalidade, conceitos, fontes de coleta e produção de conhecimento.",
+      "trackId": "B18"
+    },
+    {
+      "id": "G01",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei Maria da Penha — Lei 11.340/2006",
+      "detail": "Proteção da mulher e disposições previstas no edital.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G02",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei de Drogas — Lei 11.343/2006",
+      "detail": "Disposições relevantes previstas no edital.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G03",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei 7.716/1989",
+      "detail": "Crimes resultantes de preconceito de raça ou cor.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G04",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "ECA — Lei 8.069/1990",
+      "detail": "Estatuto da Criança e do Adolescente.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G05",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Crimes ambientais — Lei 9.605/1998",
+      "detail": "Infrações e proteção ambiental.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G06",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Código de Trânsito Brasileiro — Lei 9.503/1997",
+      "detail": "Normas e crimes de trânsito.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G07",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Estatuto do Desarmamento — Lei 10.826/2003",
+      "detail": "Armas, registros e crimes previstos.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G08",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei de Abuso de Autoridade — Lei 13.869/2019",
+      "detail": "Condutas e responsabilização.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G09",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei 14.133/2021",
+      "detail": "Licitações e contratos administrativos.",
+      "trackId": "B19"
+    },
+    {
+      "id": "G10",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "LC 1/1991 — Regime Jurídico Único de Salvador",
+      "detail": "Regime dos servidores municipais.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G11",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei 9.640/2022",
+      "detail": "Plano de Carreira e Vencimentos da GCM Salvador.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G12",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei 13.022/2014",
+      "detail": "Estatuto Geral das Guardas Municipais.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G13",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Decreto 27.731/2016",
+      "detail": "Regimento da GCM Salvador.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G14",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei 9.273/2017",
+      "detail": "Regime Disciplinar da GCM Salvador.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G15",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Lei Orgânica de Salvador",
+      "detail": "Princípios, organização, competências, Poderes, Administração, servidores, bens e serviços.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G16",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Organização administrativa de Salvador",
+      "detail": "Administração direta e indireta, órgãos, entidades, competências e agentes.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G17",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Código Tributário e de Rendas — Lei 7.186/2006",
+      "detail": "Noções de tributos municipais, administração e fiscalização tributária.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G18",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Ética, integridade, transparência e acesso à informação",
+      "detail": "Normas municipais relacionadas à Administração Pública.",
+      "trackId": "B20"
+    },
+    {
+      "id": "G19",
+      "subject": "Legislação",
+      "section": "Legislação",
+      "title": "Direitos e deveres perante a Administração Municipal",
+      "detail": "Direitos dos cidadãos e normas pertinentes aos agentes e servidores.",
+      "trackId": "B20"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "B01",
+      "title": "Português · texto e sentido",
+      "subtitle": "Interpretação, construção textual, progressão, coesão e reescrita.",
+      "summary": "Domine leitura, estrutura e relações de sentido antes da gramática isolada.",
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Português · gramática aplicada",
+      "subtitle": "Vocabulário, estrangeirismos, classes, sintaxe, pontuação e ortografia.",
+      "summary": "Reforce a gramática sempre aplicada ao contexto da FGV.",
+      "topics": [
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P12"
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "RLM · lógica proposicional",
+      "subtitle": "Proposições, negações, equivalências e problemas lógicos.",
+      "summary": "Treine leitura cuidadosa e traduza o enunciado para estruturas lógicas.",
+      "topics": [
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "RLM · matemática aplicada",
+      "subtitle": "Conjuntos, números, medidas, álgebra, porcentagem, sequências e juros.",
+      "summary": "Faça contas no papel e registre os padrões de erro.",
+      "topics": [
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L13"
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "RLM · geometria e probabilidade",
+      "subtitle": "Geometria, relações métricas, medidas, contagem e probabilidade.",
+      "summary": "Priorize fórmulas básicas e aplicação em problemas.",
+      "topics": [
+        "L14",
+        "L15",
+        "L16",
+        "L17"
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Informática · arquivos e Windows 11",
+      "subtitle": "Arquivos digitais, PDF e ambiente Windows.",
+      "summary": "Associe comandos a situações práticas de uso.",
+      "topics": [
+        "I01",
+        "I02",
+        "I03"
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Informática · Word e Excel",
+      "subtitle": "Editores, localização, Word e Excel.",
+      "summary": "Treine funções, atalhos e recursos recorrentes em prova.",
+      "topics": [
+        "I04",
+        "I05",
+        "I06",
+        "I07"
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Informática · internet e segurança",
+      "subtitle": "Navegação, buscas, transferências, senhas, criptografia e ameaças.",
+      "summary": "Diferencie conceitos e boas práticas de segurança.",
+      "topics": [
+        "I08"
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Direito Constitucional",
+      "subtitle": "Constituição, direitos fundamentais, organização do Estado e Justiça.",
+      "summary": "Construa a base constitucional para o restante do módulo específico.",
+      "topics": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Direito Civil",
+      "subtitle": "LINDB, pessoas, bens, fatos jurídicos e jurisprudência.",
+      "summary": "Foque conceitos e diferenças que costumam aparecer em casos concretos.",
+      "topics": [
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Direito Penal · parte geral",
+      "subtitle": "Lei penal, fato típico, dolo, culpa, tentativa, ilicitude, culpabilidade e penas.",
+      "summary": "Entenda a sequência lógica do crime antes de decorar exceções.",
+      "topics": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "Direito Penal · crimes e leis especiais",
+      "subtitle": "Crimes do Código Penal e legislação penal prevista no edital.",
+      "summary": "Associe cada lei ao bem jurídico e às situações de atuação da Guarda.",
+      "topics": [
+        "D10"
+      ]
+    },
+    {
+      "id": "B13",
+      "title": "Processo Penal",
+      "subtitle": "Princípios, inquérito, ação penal, sujeitos, Juizados, prazos e nulidades.",
+      "summary": "Foque fluxo, finalidade e diferenças entre institutos.",
+      "topics": [
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ]
+    },
+    {
+      "id": "B14",
+      "title": "Administração",
+      "subtitle": "PODC, teorias, estruturas, liderança, estratégia, RH e ética.",
+      "summary": "Memorize a ideia central de cada teoria e reconheça aplicações em casos.",
+      "topics": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ]
+    },
+    {
+      "id": "B15",
+      "title": "Políticas Públicas",
+      "subtitle": "Ciclo, governança, federalismo, análise, impacto e riscos.",
+      "summary": "Entenda o ciclo e diferencie formulação, implementação e avaliação.",
+      "topics": [
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14"
+      ]
+    },
+    {
+      "id": "B16",
+      "title": "Atuação · atendimento, defesa e riscos",
+      "subtitle": "Relações humanas, defesa pessoal, riscos e informação.",
+      "summary": "Priorize conduta profissional, comunicação e prevenção.",
+      "topics": [
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "B17",
+      "title": "Atuação · proteção e incidentes",
+      "subtitle": "Escoltas, segurança patrimonial, crises e negociação.",
+      "summary": "Treine decisões de cenário: preservar vidas, comunicar e controlar riscos.",
+      "topics": [
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "B18",
+      "title": "Atuação · incêndio, APH e inteligência",
+      "subtitle": "Prevenção de incêndio, socorrismo e inteligência.",
+      "summary": "Revise protocolos básicos, finalidade e sequência de ações.",
+      "topics": [
+        "T07",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "id": "B19",
+      "title": "Legislação geral",
+      "subtitle": "Leis federais previstas expressamente no conteúdo programático.",
+      "summary": "Faça leitura dirigida e questões para fixar competências, conceitos e condutas.",
+      "topics": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ]
+    },
+    {
+      "id": "B20",
+      "title": "Legislação municipal e da GCM",
+      "subtitle": "RJU, carreira, Estatuto das Guardas, Regimento, disciplina e normas de Salvador.",
+      "summary": "Esta trilha pode abrir vantagem: leia a letra da lei e revise com frequência.",
+      "topics": [
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G19"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "subject": "Português",
+      "stem": "Em um texto argumentativo, a tese corresponde principalmente a:",
+      "options": [
+        "um exemplo secundário",
+        "a ideia central defendida pelo autor",
+        "uma citação obrigatória",
+        "o título do texto",
+        "qualquer dado estatístico"
+      ],
+      "correct": 1,
+      "explanation": "A tese é a posição central que o autor procura sustentar por meio de argumentos."
+    },
+    {
+      "id": "Q002",
+      "subject": "Português",
+      "stem": "Quando uma palavra retoma uma informação já mencionada no texto, ocorre um mecanismo de:",
+      "options": [
+        "coesão referencial",
+        "conotação obrigatória",
+        "estrangeirismo",
+        "variação histórica",
+        "ambiguidade necessária"
+      ],
+      "correct": 0,
+      "explanation": "A coesão referencial permite retomar elementos anteriores e manter a continuidade do texto."
+    },
+    {
+      "id": "Q003",
+      "subject": "Português",
+      "stem": "A progressão textual está relacionada ao fato de o texto:",
+      "options": [
+        "repetir exatamente a mesma ideia",
+        "avançar de forma organizada, acrescentando informações",
+        "eliminar todos os conectores",
+        "usar somente períodos simples",
+        "evitar qualquer referência anterior"
+      ],
+      "correct": 1,
+      "explanation": "A progressão faz as ideias avançarem sem romper a coerência."
+    },
+    {
+      "id": "Q004",
+      "subject": "Português",
+      "stem": "Na frase 'A cidade acordou assustada', o verbo 'acordou' atribuído à cidade produz sentido:",
+      "options": [
+        "estritamente denotativo",
+        "figurado ou conotativo",
+        "jurídico",
+        "matemático",
+        "estrangeiro"
+      ],
+      "correct": 1,
+      "explanation": "A cidade é apresentada figuradamente como se pudesse acordar."
+    },
+    {
+      "id": "Q005",
+      "subject": "Português",
+      "stem": "Reescrever uma frase mantendo o sentido exige principalmente preservar:",
+      "options": [
+        "a quantidade de palavras",
+        "a mesma ordem sintática",
+        "as relações de sentido essenciais",
+        "o mesmo tamanho do período",
+        "todas as palavras originais"
+      ],
+      "correct": 2,
+      "explanation": "A reescrita pode alterar estrutura e vocabulário, desde que preserve o sentido e a correção."
+    },
+    {
+      "id": "Q006",
+      "subject": "Português",
+      "stem": "Em situações formais de comunicação, a variação linguística adequada tende a privilegiar:",
+      "options": [
+        "gírias locais obrigatoriamente",
+        "registro compatível com o contexto e o interlocutor",
+        "abreviações informais em qualquer caso",
+        "somente linguagem figurada",
+        "ausência de pontuação"
+      ],
+      "correct": 1,
+      "explanation": "A escolha linguística deve ser adequada à situação comunicativa."
+    },
+    {
+      "id": "Q007",
+      "subject": "Português",
+      "stem": "Qual classe de palavra normalmente expressa circunstância, como tempo, lugar ou modo?",
+      "options": [
+        "substantivo",
+        "artigo",
+        "advérbio",
+        "pronome",
+        "preposição"
+      ],
+      "correct": 2,
+      "explanation": "O advérbio pode indicar circunstâncias como tempo, lugar, modo e intensidade."
+    },
+    {
+      "id": "Q008",
+      "subject": "Português",
+      "stem": "A pontuação pode alterar o sentido de um enunciado porque:",
+      "options": [
+        "é apenas decorativa",
+        "organiza relações sintáticas e semânticas",
+        "substitui todas as conjunções",
+        "elimina a necessidade de interpretação",
+        "serve somente para textos literários"
+      ],
+      "correct": 1,
+      "explanation": "Os sinais de pontuação ajudam a estruturar o período e interferem na construção do sentido."
+    },
+    {
+      "id": "Q009",
+      "subject": "Português",
+      "stem": "A palavra estrangeira incorporada ao uso do português é exemplo de:",
+      "options": [
+        "catáfora",
+        "estrangeirismo",
+        "polissemia",
+        "elipse",
+        "regência"
+      ],
+      "correct": 1,
+      "explanation": "Estrangeirismo é o emprego de palavra ou expressão proveniente de outra língua."
+    },
+    {
+      "id": "Q010",
+      "subject": "Português",
+      "stem": "A nova ortografia do português está relacionada, entre outros pontos, a:",
+      "options": [
+        "regras oficiais de escrita",
+        "regras de cálculo",
+        "classificação penal",
+        "redes de computadores",
+        "gestão de crises"
+      ],
+      "correct": 0,
+      "explanation": "Ortografia trata das convenções oficiais de escrita da língua."
+    },
+    {
+      "id": "Q011",
+      "subject": "RLM",
+      "stem": "A negação de 'Todos os guardas estudam' é:",
+      "options": [
+        "Nenhum guarda estuda",
+        "Todos os guardas não estudam",
+        "Pelo menos um guarda não estuda",
+        "Pelo menos um guarda estuda",
+        "Alguns guardas estudam"
+      ],
+      "correct": 2,
+      "explanation": "A negação de uma universal afirmativa é a existência de pelo menos um elemento que não possui a propriedade."
+    },
+    {
+      "id": "Q012",
+      "subject": "RLM",
+      "stem": "Se p é verdadeira e q é falsa, a proposição p E q é:",
+      "options": [
+        "verdadeira",
+        "falsa",
+        "indeterminada",
+        "equivalente a p",
+        "equivalente a q"
+      ],
+      "correct": 1,
+      "explanation": "Uma conjunção só é verdadeira quando as duas proposições são verdadeiras."
+    },
+    {
+      "id": "Q013",
+      "subject": "RLM",
+      "stem": "25% de 200 corresponde a:",
+      "options": [
+        "25",
+        "40",
+        "50",
+        "75",
+        "100"
+      ],
+      "correct": 2,
+      "explanation": "25% é um quarto; um quarto de 200 é 50."
+    },
+    {
+      "id": "Q014",
+      "subject": "RLM",
+      "stem": "Se 4 cadernos custam R$ 48, mantendo o mesmo preço unitário, 6 cadernos custam:",
+      "options": [
+        "R$ 60",
+        "R$ 66",
+        "R$ 72",
+        "R$ 76",
+        "R$ 84"
+      ],
+      "correct": 2,
+      "explanation": "Cada caderno custa R$ 12; seis custam R$ 72."
+    },
+    {
+      "id": "Q015",
+      "subject": "RLM",
+      "stem": "Na sequência 2, 5, 8, 11, ..., o próximo termo é:",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "correct": 2,
+      "explanation": "A sequência aumenta de 3 em 3; portanto, o próximo termo é 14."
+    },
+    {
+      "id": "Q016",
+      "subject": "RLM",
+      "stem": "A solução de 3x + 6 = 21 é:",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct": 2,
+      "explanation": "3x=15, então x=5."
+    },
+    {
+      "id": "Q017",
+      "subject": "RLM",
+      "stem": "Um conjunto A possui os elementos {1,2,3} e B possui {3,4}. A interseção A∩B é:",
+      "options": [
+        "{1,2}",
+        "{3}",
+        "{4}",
+        "{1,2,4}",
+        "vazio"
+      ],
+      "correct": 1,
+      "explanation": "A interseção contém os elementos comuns aos dois conjuntos."
+    },
+    {
+      "id": "Q018",
+      "subject": "RLM",
+      "stem": "Em uma urna há 3 bolas azuis e 2 vermelhas. A probabilidade de retirar uma bola vermelha é:",
+      "options": [
+        "1/5",
+        "2/5",
+        "3/5",
+        "1/2",
+        "2/3"
+      ],
+      "correct": 1,
+      "explanation": "Há 2 resultados favoráveis entre 5 bolas."
+    },
+    {
+      "id": "Q019",
+      "subject": "RLM",
+      "stem": "Um retângulo de lados 5 m e 3 m possui área de:",
+      "options": [
+        "8 m²",
+        "10 m²",
+        "15 m²",
+        "16 m²",
+        "30 m²"
+      ],
+      "correct": 2,
+      "explanation": "A área do retângulo é base × altura: 5×3=15."
+    },
+    {
+      "id": "Q020",
+      "subject": "RLM",
+      "stem": "Se uma grandeza dobra e outra também dobra, mantendo a relação entre elas, trata-se de proporcionalidade:",
+      "options": [
+        "inversa",
+        "direta",
+        "negativa",
+        "impossível",
+        "aleatória"
+      ],
+      "correct": 1,
+      "explanation": "Na proporcionalidade direta, as grandezas variam no mesmo sentido."
+    },
+    {
+      "id": "Q021",
+      "subject": "Informática",
+      "stem": "No Windows, uma pasta é usada principalmente para:",
+      "options": [
+        "executar cálculos automaticamente",
+        "organizar arquivos e outras pastas",
+        "substituir a memória RAM",
+        "bloquear toda a internet",
+        "converter qualquer arquivo em PDF"
+      ],
+      "correct": 1,
+      "explanation": "Pastas servem para organizar arquivos e subpastas."
+    },
+    {
+      "id": "Q022",
+      "subject": "Informática",
+      "stem": "No Excel, o símbolo que normalmente inicia uma fórmula é:",
+      "options": [
+        "#",
+        "@",
+        "=",
+        "&",
+        "$"
+      ],
+      "correct": 2,
+      "explanation": "Fórmulas no Excel normalmente começam com o sinal de igual."
+    },
+    {
+      "id": "Q023",
+      "subject": "Informática",
+      "stem": "No Excel, o operador de potenciação é:",
+      "options": [
+        "*",
+        "^",
+        "/",
+        "%",
+        "&"
+      ],
+      "correct": 1,
+      "explanation": "O caractere ^ é usado para potenciação."
+    },
+    {
+      "id": "Q024",
+      "subject": "Informática",
+      "stem": "A função de um navegador de internet é principalmente:",
+      "options": [
+        "editar o sistema operacional",
+        "acessar e exibir páginas e serviços web",
+        "formatar o disco rígido",
+        "substituir o antivírus",
+        "criar usuários do Windows"
+      ],
+      "correct": 1,
+      "explanation": "Navegadores permitem acessar páginas, links e serviços da web."
+    },
+    {
+      "id": "Q025",
+      "subject": "Informática",
+      "stem": "Upload significa:",
+      "options": [
+        "receber dados da internet para o dispositivo",
+        "enviar dados do dispositivo para um serviço ou servidor",
+        "apagar um arquivo",
+        "compactar uma pasta",
+        "reiniciar o computador"
+      ],
+      "correct": 1,
+      "explanation": "Upload é o envio de dados do dispositivo para outro sistema."
+    },
+    {
+      "id": "Q026",
+      "subject": "Informática",
+      "stem": "Uma senha forte tende a:",
+      "options": [
+        "usar somente o primeiro nome",
+        "ser curta e previsível",
+        "combinar caracteres e evitar padrões óbvios",
+        "ser igual em todos os serviços",
+        "ser compartilhada com colegas"
+      ],
+      "correct": 2,
+      "explanation": "Senhas fortes evitam padrões previsíveis e devem ser exclusivas."
+    },
+    {
+      "id": "Q027",
+      "subject": "Informática",
+      "stem": "No Word, o recurso 'Localizar e Substituir' é útil para:",
+      "options": [
+        "trocar ocorrências de um termo por outro",
+        "instalar drivers",
+        "criar contas do Windows",
+        "medir velocidade da internet",
+        "formatar um disco"
+      ],
+      "correct": 0,
+      "explanation": "O recurso permite encontrar ocorrências de texto e substituí-las."
+    },
+    {
+      "id": "Q028",
+      "subject": "Informática",
+      "stem": "Um arquivo PDF é normalmente utilizado para:",
+      "options": [
+        "preservar a apresentação de documentos em diferentes dispositivos",
+        "executar macros do Windows obrigatoriamente",
+        "substituir qualquer banco de dados",
+        "aumentar a memória do computador",
+        "criar contas de usuário"
+      ],
+      "correct": 0,
+      "explanation": "PDF é amplamente usado para compartilhar documentos preservando a apresentação."
+    },
+    {
+      "id": "Q029",
+      "subject": "Constitucional/Civil",
+      "stem": "Os direitos e garantias fundamentais estão associados à proteção:",
+      "options": [
+        "apenas do patrimônio estatal",
+        "de posições essenciais da pessoa e da cidadania",
+        "somente de empresas públicas",
+        "exclusivamente de partidos",
+        "apenas de servidores efetivos"
+      ],
+      "correct": 1,
+      "explanation": "Os direitos fundamentais protegem posições essenciais da pessoa e da vida em sociedade."
+    },
+    {
+      "id": "Q030",
+      "subject": "Constitucional/Civil",
+      "stem": "Municípios integram a organização político-administrativa brasileira?",
+      "options": [
+        "Não, apenas União e Estados",
+        "Sim",
+        "Somente quando autorizados pela União",
+        "Apenas capitais",
+        "Somente municípios com guarda"
+      ],
+      "correct": 1,
+      "explanation": "A Constituição contempla os Municípios na organização político-administrativa."
+    },
+    {
+      "id": "Q031",
+      "subject": "Constitucional/Civil",
+      "stem": "A Administração Pública está sujeita a princípios e regras constitucionais?",
+      "options": [
+        "Não",
+        "Sim",
+        "Somente a administração federal",
+        "Apenas empresas públicas",
+        "Somente em licitações"
+      ],
+      "correct": 1,
+      "explanation": "A Constituição estabelece disposições gerais sobre a Administração Pública."
+    },
+    {
+      "id": "Q032",
+      "subject": "Constitucional/Civil",
+      "stem": "O CNJ está relacionado principalmente ao:",
+      "options": [
+        "Poder Legislativo",
+        "Poder Judiciário",
+        "Poder Executivo municipal",
+        "Ministério da Fazenda",
+        "Tribunal do Júri"
+      ],
+      "correct": 1,
+      "explanation": "O Conselho Nacional de Justiça integra a estrutura de controle administrativo e financeiro do Judiciário."
+    },
+    {
+      "id": "Q033",
+      "subject": "Constitucional/Civil",
+      "stem": "O Ministério Público é classificado no edital entre:",
+      "options": [
+        "funções essenciais à Justiça",
+        "órgãos do Poder Executivo municipal",
+        "empresas estatais",
+        "autarquias especiais municipais",
+        "entidades privadas"
+      ],
+      "correct": 0,
+      "explanation": "O Ministério Público integra as funções essenciais à Justiça."
+    },
+    {
+      "id": "Q034",
+      "subject": "Constitucional/Civil",
+      "stem": "A LINDB trata, entre outros pontos, de:",
+      "options": [
+        "aplicação e interpretação das normas",
+        "fórmulas de Excel",
+        "progressões geométricas",
+        "sinalização de trânsito",
+        "combate a incêndio"
+      ],
+      "correct": 0,
+      "explanation": "A LINDB traz regras sobre aplicação, vigência e integração das normas."
+    },
+    {
+      "id": "Q035",
+      "subject": "Constitucional/Civil",
+      "stem": "Pessoa jurídica e pessoa natural são conceitos estudados em:",
+      "options": [
+        "Direito Civil",
+        "RLM",
+        "Informática",
+        "Administração",
+        "Geometria"
+      ],
+      "correct": 0,
+      "explanation": "São categorias fundamentais do Direito Civil."
+    },
+    {
+      "id": "Q036",
+      "subject": "Constitucional/Civil",
+      "stem": "Os bens pertencentes às pessoas jurídicas de direito público podem ser classificados como:",
+      "options": [
+        "bens públicos",
+        "somente bens consumíveis",
+        "somente bens móveis",
+        "bens sem valor jurídico",
+        "bens penais"
+      ],
+      "correct": 0,
+      "explanation": "O Código Civil disciplina a categoria dos bens públicos."
+    },
+    {
+      "id": "Q037",
+      "subject": "Constitucional/Civil",
+      "stem": "Um ato contrário ao direito que cause dano pode gerar, em regra, discussão sobre:",
+      "options": [
+        "ato ilícito e responsabilidade civil",
+        "progressão aritmética",
+        "negação lógica",
+        "criptografia",
+        "planejamento estratégico"
+      ],
+      "correct": 0,
+      "explanation": "Atos ilícitos podem gerar dever de reparar, conforme o caso."
+    },
+    {
+      "id": "Q038",
+      "subject": "Constitucional/Civil",
+      "stem": "A emancipação está relacionada principalmente à:",
+      "options": [
+        "capacidade civil",
+        "competência tributária",
+        "jurisdição penal",
+        "segurança digital",
+        "gestão de estoque"
+      ],
+      "correct": 0,
+      "explanation": "A emancipação produz efeitos sobre a capacidade civil do menor."
+    },
+    {
+      "id": "Q039",
+      "subject": "Penal/Processual Penal",
+      "stem": "Crime doloso é aquele em que o agente, em linhas gerais:",
+      "options": [
+        "atua sem qualquer vontade ou previsão",
+        "quer o resultado ou assume o risco de produzi-lo",
+        "age sempre em legítima defesa",
+        "não pratica conduta",
+        "somente comete infração administrativa"
+      ],
+      "correct": 1,
+      "explanation": "O dolo envolve vontade de realizar a conduta típica e, conforme o caso, assunção do risco."
+    },
+    {
+      "id": "Q040",
+      "subject": "Penal/Processual Penal",
+      "stem": "A tentativa ocorre quando:",
+      "options": [
+        "o crime se consuma integralmente",
+        "a execução começa, mas o crime não se consuma por circunstâncias alheias à vontade do agente",
+        "não há início de execução",
+        "há apenas pensamento",
+        "o fato é sempre atípico"
+      ],
+      "correct": 1,
+      "explanation": "A tentativa pressupõe início de execução e não consumação por circunstâncias alheias à vontade do agente."
+    },
+    {
+      "id": "Q041",
+      "subject": "Penal/Processual Penal",
+      "stem": "A legítima defesa é estudada como hipótese relacionada à:",
+      "options": [
+        "ilicitude",
+        "competência civil",
+        "progressão textual",
+        "planilha eletrônica",
+        "governança"
+      ],
+      "correct": 0,
+      "explanation": "A legítima defesa é uma causa de exclusão da ilicitude, quando presentes seus requisitos."
+    },
+    {
+      "id": "Q042",
+      "subject": "Penal/Processual Penal",
+      "stem": "O inquérito policial tem como finalidade principal:",
+      "options": [
+        "substituir definitivamente o processo penal",
+        "apurar elementos sobre infração penal e autoria",
+        "aplicar pena diretamente",
+        "julgar recurso",
+        "editar lei penal"
+      ],
+      "correct": 1,
+      "explanation": "O inquérito é procedimento investigatório voltado à apuração de elementos do fato e autoria."
+    },
+    {
+      "id": "Q043",
+      "subject": "Penal/Processual Penal",
+      "stem": "A ação penal está inserida no estudo de:",
+      "options": [
+        "Processo Penal",
+        "Geometria",
+        "Informática",
+        "Políticas Públicas",
+        "Direito Civil patrimonial apenas"
+      ],
+      "correct": 0,
+      "explanation": "A ação penal integra a disciplina processual penal."
+    },
+    {
+      "id": "Q044",
+      "subject": "Penal/Processual Penal",
+      "stem": "A Lei de Abuso de Autoridade integra o conteúdo penal do edital?",
+      "options": [
+        "Não",
+        "Sim",
+        "Somente para cargos federais",
+        "Somente para magistrados",
+        "Apenas como tema de informática"
+      ],
+      "correct": 1,
+      "explanation": "A Lei 13.869/2019 está expressamente prevista entre as leis do conteúdo."
+    },
+    {
+      "id": "Q045",
+      "subject": "Penal/Processual Penal",
+      "stem": "A Lei Maria da Penha aparece no edital também relacionada a disposições penais?",
+      "options": [
+        "Não",
+        "Sim",
+        "Somente em Português",
+        "Somente em RLM",
+        "Somente em Direito Civil"
+      ],
+      "correct": 1,
+      "explanation": "O conteúdo inclui crimes e disposições penais da Lei Maria da Penha."
+    },
+    {
+      "id": "Q046",
+      "subject": "Administração/Políticas Públicas",
+      "stem": "A sigla PODC corresponde a:",
+      "options": [
+        "Planejar, Organizar, Dirigir e Controlar",
+        "Produzir, Ordenar, Delegar e Comunicar",
+        "Planejar, Operar, Decidir e Contratar",
+        "Programar, Organizar, Distribuir e Corrigir",
+        "Prever, Orientar, Delegar e Coordenar"
+      ],
+      "correct": 0,
+      "explanation": "PODC resume as funções administrativas clássicas: Planejamento, Organização, Direção e Controle."
+    },
+    {
+      "id": "Q047",
+      "subject": "Administração/Políticas Públicas",
+      "stem": "A análise SWOT trabalha com:",
+      "options": [
+        "forças, fraquezas, oportunidades e ameaças",
+        "somente receitas e despesas",
+        "apenas estrutura hierárquica",
+        "penas e sanções",
+        "tipos de arquivos digitais"
+      ],
+      "correct": 0,
+      "explanation": "SWOT organiza fatores internos e externos em forças, fraquezas, oportunidades e ameaças."
+    },
+    {
+      "id": "Q048",
+      "subject": "Administração/Políticas Públicas",
+      "stem": "Formulação, implementação e avaliação são etapas associadas ao:",
+      "options": [
+        "ciclo de políticas públicas",
+        "ciclo de Krebs",
+        "processo penal",
+        "sistema operacional",
+        "direito das obrigações"
+      ],
+      "correct": 0,
+      "explanation": "Essas etapas fazem parte do ciclo de políticas públicas."
+    },
+    {
+      "id": "Q049",
+      "subject": "Administração/Políticas Públicas",
+      "stem": "A gestão de riscos busca:",
+      "options": [
+        "ignorar incertezas",
+        "identificar, avaliar e tratar riscos",
+        "eliminar todo planejamento",
+        "substituir a liderança",
+        "evitar qualquer avaliação"
+      ],
+      "correct": 1,
+      "explanation": "Gestão de riscos envolve identificação, análise, resposta e monitoramento."
+    },
+    {
+      "id": "Q050",
+      "subject": "Administração/Políticas Públicas",
+      "stem": "Recrutamento, seleção e treinamento estão ligados à área de:",
+      "options": [
+        "Recursos Humanos",
+        "Geometria",
+        "Direito Penal",
+        "Informática",
+        "Processo Civil"
+      ],
+      "correct": 0,
+      "explanation": "São processos típicos de gestão de pessoas/Recursos Humanos."
+    },
+    {
+      "id": "Q051",
+      "subject": "Área de Atuação",
+      "stem": "No atendimento ao cidadão, uma conduta adequada envolve:",
+      "options": [
+        "cortesia, objetividade e eficiência",
+        "desconsiderar dúvidas",
+        "usar linguagem hostil",
+        "evitar registro de ocorrências",
+        "priorizar improviso"
+      ],
+      "correct": 0,
+      "explanation": "O conteúdo destaca comunicação, cortesia, presteza, eficiência e objetividade."
+    },
+    {
+      "id": "Q052",
+      "subject": "Área de Atuação",
+      "stem": "Em análise de riscos, uma contingência é planejada para:",
+      "options": [
+        "responder a situações adversas previstas",
+        "eliminar toda comunicação",
+        "substituir qualquer comando",
+        "dispensar avaliação do cenário",
+        "evitar registro"
+      ],
+      "correct": 0,
+      "explanation": "Planejamento de contingência prepara respostas para eventos adversos."
+    },
+    {
+      "id": "Q053",
+      "subject": "Área de Atuação",
+      "stem": "Em uma situação crítica, isolar a área pode ajudar a:",
+      "options": [
+        "controlar o cenário e reduzir riscos",
+        "aumentar a exposição de terceiros",
+        "eliminar a cadeia de comando",
+        "dispensar comunicação",
+        "substituir todo atendimento especializado"
+      ],
+      "correct": 0,
+      "explanation": "Isolamento e estabelecimento de perímetros são medidas de controle do cenário."
+    },
+    {
+      "id": "Q054",
+      "subject": "Área de Atuação",
+      "stem": "Escuta ativa é uma técnica relevante especialmente em:",
+      "options": [
+        "negociação operacional",
+        "formatação de planilhas",
+        "ortografia",
+        "geometria",
+        "licitação"
+      ],
+      "correct": 0,
+      "explanation": "A escuta ativa é um recurso importante para comunicação e redução de tensão."
+    },
+    {
+      "id": "Q055",
+      "subject": "Área de Atuação",
+      "stem": "O controle de acesso integra o tema de:",
+      "options": [
+        "segurança física e patrimonial",
+        "progressão textual",
+        "direito das obrigações",
+        "PA e PG",
+        "jurisprudência"
+      ],
+      "correct": 0,
+      "explanation": "Credenciamento, barreiras e procedimentos de acesso fazem parte da segurança de instalações."
+    },
+    {
+      "id": "Q056",
+      "subject": "Área de Atuação",
+      "stem": "Rotas de fuga e plano de abandono são temas de:",
+      "options": [
+        "prevenção e combate a incêndio",
+        "Direito Civil",
+        "RLM",
+        "Word",
+        "políticas macroeconômicas"
+      ],
+      "correct": 0,
+      "explanation": "Esses elementos integram preparação e resposta a emergências de incêndio."
+    },
+    {
+      "id": "Q057",
+      "subject": "Área de Atuação",
+      "stem": "Antes de prestar socorro, uma medida básica é:",
+      "options": [
+        "avaliar a segurança do local",
+        "entrar no cenário sem observar riscos",
+        "dispensar comunicação",
+        "mover toda vítima imediatamente",
+        "ignorar atendimento especializado"
+      ],
+      "correct": 0,
+      "explanation": "A segurança da cena é uma medida básica para evitar novas vítimas."
+    },
+    {
+      "id": "Q058",
+      "subject": "Área de Atuação",
+      "stem": "Serviços de inteligência trabalham com:",
+      "options": [
+        "coleta e produção de conhecimento",
+        "somente patrulhamento físico",
+        "apenas redação oficial",
+        "somente controle financeiro",
+        "exclusivamente manutenção predial"
+      ],
+      "correct": 0,
+      "explanation": "O conteúdo inclui fontes de coleta e metodologia de produção de conhecimentos."
+    },
+    {
+      "id": "Q059",
+      "subject": "Área de Atuação",
+      "stem": "Em proteção e escolta, o estudo de rotas serve para:",
+      "options": [
+        "identificar pontos sensíveis e contingências",
+        "eliminar a necessidade de equipe",
+        "substituir toda comunicação",
+        "dispensar planejamento",
+        "aumentar exposição"
+      ],
+      "correct": 0,
+      "explanation": "Rotas e pontos sensíveis são elementos do planejamento de proteção."
+    },
+    {
+      "id": "Q060",
+      "subject": "Área de Atuação",
+      "stem": "Na gestão de incidentes críticos, a cadeia de comando ajuda a:",
+      "options": [
+        "organizar responsabilidades e decisões",
+        "eliminar coordenação",
+        "impedir comunicação",
+        "substituir protocolos por improviso",
+        "desconsiderar o cenário"
+      ],
+      "correct": 0,
+      "explanation": "A cadeia de comando organiza funções, responsabilidades e fluxo decisório."
+    },
+    {
+      "id": "Q061",
+      "subject": "Legislação",
+      "stem": "A Lei 13.022/2014 é conhecida como:",
+      "options": [
+        "Estatuto Geral das Guardas Municipais",
+        "Lei de Drogas",
+        "Lei Maria da Penha",
+        "Código de Trânsito Brasileiro",
+        "Lei de Licitações"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 13.022/2014 dispõe sobre o Estatuto Geral das Guardas Municipais."
+    },
+    {
+      "id": "Q062",
+      "subject": "Legislação",
+      "stem": "A Lei 9.273/2017, no contexto da GCM Salvador, trata do:",
+      "options": [
+        "Regime Disciplinar da GCM",
+        "Código Tributário Federal",
+        "Estatuto do Desarmamento",
+        "Processo Penal",
+        "Plano Nacional de Educação"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 9.273/2017 institui o Regime Disciplinar da Guarda Civil Municipal de Salvador."
+    },
+    {
+      "id": "Q063",
+      "subject": "Legislação",
+      "stem": "A Lei 9.640/2022 está relacionada ao:",
+      "options": [
+        "Plano de Carreira e Vencimentos da GCM Salvador",
+        "Código Penal",
+        "ECA",
+        "Estatuto do Desarmamento",
+        "Código Civil"
+      ],
+      "correct": 0,
+      "explanation": "A lei trata do plano de carreira e vencimentos do cargo de Guarda Civil Municipal."
+    },
+    {
+      "id": "Q064",
+      "subject": "Legislação",
+      "stem": "O Decreto 27.731/2016 aprova:",
+      "options": [
+        "o Regimento da GCM Salvador",
+        "a Lei Maria da Penha",
+        "o Código de Trânsito",
+        "a Constituição Federal",
+        "a Lei de Drogas"
+      ],
+      "correct": 0,
+      "explanation": "O decreto aprova o Regimento da Guarda Civil Municipal de Salvador."
+    },
+    {
+      "id": "Q065",
+      "subject": "Legislação",
+      "stem": "A Lei 11.340/2006 é conhecida como:",
+      "options": [
+        "Lei Maria da Penha",
+        "Lei de Drogas",
+        "Lei de Licitações",
+        "ECA",
+        "Lei de Tortura"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 11.340/2006 é a Lei Maria da Penha."
+    },
+    {
+      "id": "Q066",
+      "subject": "Legislação",
+      "stem": "A Lei 10.826/2003 corresponde ao:",
+      "options": [
+        "Estatuto do Desarmamento",
+        "Código de Trânsito",
+        "Estatuto da Cidade",
+        "Regime Jurídico Único de Salvador",
+        "Estatuto Geral das Guardas"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 10.826/2003 é o Estatuto do Desarmamento."
+    },
+    {
+      "id": "Q067",
+      "subject": "Legislação",
+      "stem": "A Lei 13.869/2019 trata de:",
+      "options": [
+        "abuso de autoridade",
+        "drogas",
+        "crimes ambientais",
+        "licitações",
+        "carreira da GCM"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 13.869/2019 disciplina crimes de abuso de autoridade."
+    },
+    {
+      "id": "Q068",
+      "subject": "Legislação",
+      "stem": "A Lei 14.133/2021 é a lei de:",
+      "options": [
+        "Licitações e Contratos Administrativos",
+        "Drogas",
+        "Tortura",
+        "Guardas Municipais",
+        "Improbidade exclusivamente"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 14.133/2021 disciplina licitações e contratos administrativos."
+    },
+    {
+      "id": "Q069",
+      "subject": "Legislação",
+      "stem": "A Lei 9.605/1998 está relacionada a:",
+      "options": [
+        "crimes e infrações ambientais",
+        "carreira da GCM",
+        "processo civil",
+        "organização partidária",
+        "juros"
+      ],
+      "correct": 0,
+      "explanation": "A Lei 9.605/1998 trata de sanções penais e administrativas derivadas de condutas lesivas ao meio ambiente."
+    },
+    {
+      "id": "Q070",
+      "subject": "Legislação",
+      "stem": "A LC 1/1991 de Salvador está relacionada ao:",
+      "options": [
+        "Regime Jurídico Único dos servidores municipais",
+        "Código de Trânsito",
+        "Estatuto do Desarmamento",
+        "Lei de Drogas",
+        "processo penal federal"
+      ],
+      "correct": 0,
+      "explanation": "A LC 1/1991 institui o Regime Jurídico Único dos funcionários públicos do Município de Salvador."
+    }
+  ],
+  "flashcards": [
+    [
+      "O que é tese em um texto argumentativo?",
+      "É a ideia central ou posição que o autor defende por meio de argumentos.",
+      "Português"
+    ],
+    [
+      "O que é coesão textual?",
+      "É o conjunto de mecanismos linguísticos que conectam partes do texto e retomam informações.",
+      "Português"
+    ],
+    [
+      "Denotação × conotação",
+      "Denotação é sentido literal; conotação é sentido figurado.",
+      "Português"
+    ],
+    [
+      "Negação de 'Todo A é B'",
+      "Existe pelo menos um A que não é B.",
+      "RLM"
+    ],
+    [
+      "Quando uma conjunção p ∧ q é verdadeira?",
+      "Somente quando p e q são verdadeiras.",
+      "RLM"
+    ],
+    [
+      "25% equivale a qual fração simples?",
+      "1/4.",
+      "RLM"
+    ],
+    [
+      "Interseção de conjuntos",
+      "Conjunto formado pelos elementos comuns aos conjuntos considerados.",
+      "RLM"
+    ],
+    [
+      "O que significa upload?",
+      "Envio de dados do dispositivo para outro sistema ou servidor.",
+      "Informática"
+    ],
+    [
+      "Operador de potência no Excel",
+      "^",
+      "Informática"
+    ],
+    [
+      "Como geralmente começa uma fórmula no Excel?",
+      "Com o sinal de igual (=).",
+      "Informática"
+    ],
+    [
+      "O que é PDF?",
+      "Formato amplamente usado para compartilhar documentos preservando sua apresentação.",
+      "Informática"
+    ],
+    [
+      "O que é LINDB?",
+      "Lei de Introdução às Normas do Direito Brasileiro, com regras sobre aplicação e integração das normas.",
+      "Constitucional/Civil"
+    ],
+    [
+      "O que é emancipação?",
+      "Instituto que antecipa certos efeitos da capacidade civil plena nas hipóteses legais.",
+      "Constitucional/Civil"
+    ],
+    [
+      "O que são direitos fundamentais?",
+      "Posições jurídicas essenciais à proteção da pessoa e da cidadania previstas constitucionalmente.",
+      "Constitucional/Civil"
+    ],
+    [
+      "O que é tentativa no Direito Penal?",
+      "Início da execução sem consumação por circunstâncias alheias à vontade do agente.",
+      "Penal/Processual Penal"
+    ],
+    [
+      "Legítima defesa está ligada a qual elemento do crime?",
+      "À ilicitude, como causa de exclusão quando presentes seus requisitos.",
+      "Penal/Processual Penal"
+    ],
+    [
+      "Finalidade do inquérito policial",
+      "Apurar elementos sobre a infração penal e sua autoria.",
+      "Penal/Processual Penal"
+    ],
+    [
+      "PODC",
+      "Planejamento, Organização, Direção e Controle.",
+      "Administração/Políticas Públicas"
+    ],
+    [
+      "SWOT",
+      "Forças, Fraquezas, Oportunidades e Ameaças.",
+      "Administração/Políticas Públicas"
+    ],
+    [
+      "Ciclo de políticas públicas",
+      "Em linhas gerais: agenda/formulação, implementação e avaliação.",
+      "Administração/Políticas Públicas"
+    ],
+    [
+      "Escuta ativa",
+      "Técnica de comunicação que busca compreender a outra parte e é útil na negociação e redução de tensão.",
+      "Área de Atuação"
+    ],
+    [
+      "Primeira preocupação em APH",
+      "Segurança do local/cena antes de iniciar o atendimento.",
+      "Área de Atuação"
+    ],
+    [
+      "Por que estabelecer perímetro em incidente crítico?",
+      "Para controlar o cenário, reduzir riscos e organizar a resposta.",
+      "Área de Atuação"
+    ],
+    [
+      "Lei 13.022/2014",
+      "Estatuto Geral das Guardas Municipais.",
+      "Legislação"
+    ],
+    [
+      "Lei 9.273/2017",
+      "Regime Disciplinar da GCM Salvador.",
+      "Legislação"
+    ],
+    [
+      "Lei 9.640/2022",
+      "Plano de Carreira e Vencimentos da GCM Salvador.",
+      "Legislação"
+    ],
+    [
+      "Decreto 27.731/2016",
+      "Regimento da Guarda Civil Municipal de Salvador.",
+      "Legislação"
+    ],
+    [
+      "Lei 11.340/2006",
+      "Lei Maria da Penha.",
+      "Legislação"
+    ],
+    [
+      "Lei 10.826/2003",
+      "Estatuto do Desarmamento.",
+      "Legislação"
+    ],
+    [
+      "Lei 13.869/2019",
+      "Lei de Abuso de Autoridade.",
+      "Legislação"
+    ],
+    [
+      "Lei 14.133/2021",
+      "Lei de Licitações e Contratos Administrativos.",
+      "Legislação"
+    ],
+    [
+      "LC 1/1991 de Salvador",
+      "Regime Jurídico Único dos servidores municipais de Salvador.",
+      "Legislação"
+    ]
+  ],
+  "prompts": [
+    [
+      "Erros de Português e RLM",
+      "Registre as questões que errou, o motivo do erro e a regra correta. Priorize padrões que se repetem."
+    ],
+    [
+      "Erros de Informática",
+      "Anote comandos, atalhos, conceitos de Windows, Word, Excel e internet que geraram erro ou dúvida."
+    ],
+    [
+      "Erros de Constitucional e Civil",
+      "Registre conceitos jurídicos confundidos, diferenças entre institutos e artigos que merecem revisão."
+    ],
+    [
+      "Erros de Penal e Processo Penal",
+      "Anote elementos do crime, leis especiais, inquérito, ação penal e pegadinhas que aparecerem nas questões."
+    ],
+    [
+      "Erros de Área de Atuação",
+      "Registre condutas operacionais, protocolos, segurança, APH, incêndio, negociação e inteligência que precisam de revisão."
+    ],
+    [
+      "Erros de Legislação",
+      "Anote lei, artigo/tema, erro cometido e regra correta. Use esta área como revisão de lei seca."
+    ]
+  ],
+  "meta": {
+    "examDate": "2027-01-17",
+    "competition": "GCM Salvador • Edital 02/2026",
+    "examName": "Guarda Civil Municipal",
+    "boardUrl": "https://conhecimento.fgv.br/concursos/pmsguarda2026",
+    "statuteUrl": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm",
+    "tecUrls": {
+      "Português": "https://www.tecconcursos.com.br/questoes/",
+      "RLM": "https://www.tecconcursos.com.br/questoes/",
+      "Informática": "https://www.tecconcursos.com.br/questoes/",
+      "Constitucional/Civil": "https://www.tecconcursos.com.br/questoes/",
+      "Penal/Processual Penal": "https://www.tecconcursos.com.br/questoes/",
+      "Administração/Políticas Públicas": "https://www.tecconcursos.com.br/questoes/",
+      "Área de Atuação": "https://www.tecconcursos.com.br/questoes/",
+      "Legislação": "https://www.tecconcursos.com.br/questoes/"
+    }
+  }
+};</script>
+  <script>/* Plataforma GCM Salvador: dados locais, sem conta nem conexão externa. */
+(()=>{'use strict';
+const TOPICS=APP_DATA.topics, TRACKS=APP_DATA.tracks, Q=APP_DATA.questions, FLASH=APP_DATA.flashcards;
+const SUBS=["Português","RLM","Informática","Constitucional/Civil","Penal/Processual Penal","Administração/Políticas Públicas","Área de Atuação","Legislação"];
+const SUBSHORT={"Português":"Português","RLM":"RLM","Informática":"Informática","Constitucional/Civil":"Constitucional/Civil","Penal/Processual Penal":"Penal/Processual Penal","Administração/Políticas Públicas":"Administração/Políticas Públicas","Área de Atuação":"Área de Atuação","Legislação":"Legislação"};
+const COLORS={"Português":"port","RLM":"esp","Informática":"info","Constitucional/Civil":"adm","Penal/Processual Penal":"esp","Administração/Políticas Públicas":"adm","Área de Atuação":"info","Legislação":"port"};
+const WEIGHTS={"Português":1,"RLM":1,"Informática":1,"Constitucional/Civil":1,"Penal/Processual Penal":1,"Administração/Políticas Públicas":1,"Área de Atuação":1,"Legislação":1};
+const STORAGE_KEY='gcm-salvador-plataforma-v3';
+const DEFAULT={progress:{},logs:[],results:[],notes:{},writings:{},knownCards:[],videoWatched:[],videoCustom:[],dailyMinutes:60,dailyQuestions:20,theme:'light'};
+let storageOk=true;
+function load(){try{let raw=localStorage.getItem(STORAGE_KEY);if(raw){let p=JSON.parse(raw);if(p&&typeof p==='object'&&!Array.isArray(p))return {...structuredClone(DEFAULT),...p};}}catch(ex){storageOk=false;console.warn('Persistência não disponível',ex)}return structuredClone(DEFAULT)}
+let state=load(),view='dashboard',chosenTrack=TRACKS[0].id,subjectFilter='Todos',trackQuery='',editQuery='',editFilter='Todos',quiz=null,quizResult=null,quizMode='10',quizSubject='Todas',flashFilter='Todos',flashIndex=0,flashReveal=false,chosenPrompt=0,drawer=false,modal=null,videoSubject='Todos',videoSearch='',activeVideo='',showAllVideos=true;
+const timer={duration:25*60,remaining:25*60,running:false,lastUpdate:null};
+const NAV=[['dashboard','Visão geral','grid'],['today','Plano de hoje','calendar'],['tracks','Trilhas integradas','layers'],['syllabus','Edital completo','book'],['reviews','Revisões','repeat'],['quizzes','Simulados','clipboard'],['flashcards','Flashcards','cards'],['videos','Videoaulas YouTube','play'],['writing','Caderno de erros','pen'],['focus','Modo foco','timer'],['stats','Desempenho','chart'],['resources','Materiais e ajustes','folder']];
+const LABELS=Object.fromEntries(NAV.map(x=>[x[0],x[1]]));
+const ICONS={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',layers:'<path d="m12 2 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5M3 17l9 5 9-5"/>',book:'<path d="M12 7c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1ZM12 7v14"/>',repeat:'<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 15h6"/>',cards:'<rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4L16.5 3.5Z"/>',timer:'<circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M10 2h4"/>',chart:'<path d="M4 20v-8M10 20V4M16 20v-5M22 20v-11"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',moon:'<path d="M20 16.5A8 8 0 0 1 7.5 4 8 8 0 1 0 20 16.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.1-7.1-1.4 1.4M6.3 17.7l-1.4 1.4m14.2 0-1.4-1.4M6.3 6.3 4.9 4.9"/>',check:'<path d="m5 12 4 4L19 6"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 17v4h16v-4"/>',external:'<path d="M13 3h8v8M21 3 11 13M19 13v8H3V5h8"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',trend:'<path d="m3 17 6-6 4 4 8-8m-7 0h7v7"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>',spark:'<path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/>',play:'<path d="m8 5 11 7-11 7V5Z"/>',pause:'<path d="M7 5v14M17 5v14"/>',reset:'<path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/>',trash:'<path d="M4 7h16M10 11v7m4-7v7M6 7l1 14h10l1-14M9 7V4h6v3"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z M14 2v6h6"/>',edit:'<path d="m15 4 5 5-11 11-6 1 1-6L15 4Z"/>',save:'<path d="M4 3h14l3 3v15H3V3h1Zm2 0v7h11V3M7 21v-8h10v8"/>','chevron-down':'<path d="m6 9 6 6 6-6"/>'};
+function icon(key,cls=''){return `<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ${cls}">${ICONS[key]||ICONS.grid}</svg>`}
+function h(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){let d=new Date(),a=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${a(d.getMonth()+1)}-${a(d.getDate())}`}
+function dispDate(iso){if(!iso)return '—';let y=iso.slice(0,10).split('-');return y.length===3?`${y[2]}/${y[1]}/${y[0]}`:'—'}
+function longDate(){return new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}
+function getDaysLeft(){let d=new Date(),target=new Date(2027,0,17),base=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((target-base)/86400000)}
+function daysSince(iso){if(!iso)return Infinity;let d=new Date(iso.slice(0,10)+'T12:00:00'),b=new Date(today()+'T12:00:00');return Math.round((b-d)/86400000)}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;console.warn(e)}}
+function status(id){return state.progress[id]?.status||'pending'}
+function getSubCount(subject){let a=TOPICS.filter(x=>x.subject===subject),done=a.filter(x=>status(x.id)==='done').length,started=a.filter(x=>status(x.id)==='progress').length;return {all:a.length,done,started,pct:Math.round(done/a.length*100)}}
+function getOverall(){return {all:TOPICS.length,done:TOPICS.filter(t=>status(t.id)==='done').length,started:TOPICS.filter(t=>status(t.id)==='progress').length}}
+function getDue(){let due=[];for(let t of TOPICS){let p=state.progress[t.id];if(!p||p.status!=='done'||!p.studiedAt)continue;for(let n of [1,7,30]){let exam=new Date(2027,0,17,23,59),when=new Date(p.studiedAt.slice(0,10)+'T12:00:00');when.setDate(when.getDate()+n);if(when>exam||when>new Date(today()+'T23:59:59'))continue;if(!(p.reviews&&p.reviews[n]))due.push({topic:t,n,when:when.toISOString().slice(0,10)});}}return due.sort((a,b)=>a.when.localeCompare(b.when))}
+function activities(){let o={};for(let l of state.logs){if(l.date){o[l.date]=(o[l.date]||0)+(l.minutes||0)}}return o}
+function weekMinutes(){let sum=0;for(let l of state.logs)if(daysSince(l.date)>=0&&daysSince(l.date)<=6)sum+=l.minutes||0;return sum}
+function todayMinutes(){return state.logs.filter(l=>l.date===today()).reduce((n,l)=>n+(l.minutes||0),0)}
+function todayQuestions(){return state.logs.filter(l=>l.date===today()).reduce((n,l)=>n+(l.questions||0),0)}
+function suggestedTracks(){let weekday=new Date().getDay(),patterns={
+0:['Português','Legislação'],
+1:['RLM','Constitucional/Civil'],
+2:['Área de Atuação','Informática'],
+3:['Penal/Processual Penal','Legislação'],
+4:['Português','Administração/Políticas Públicas'],
+5:['RLM','Área de Atuação'],
+6:['Constitucional/Civil','Penal/Processual Penal']
+};let subjects=patterns[weekday]||patterns[1];let unfinished=TRACKS.filter(tr=>tr.topics.some(id=>status(id)!=='done'));return subjects.map(s=>unfinished.find(tr=>tr.topics.some(id=>TOPICS.find(t=>t.id===id)?.subject===s&&status(id)!=='done'))||unfinished[0]).filter((tr,i,a)=>tr&&a.findIndex(t=>t.id===tr.id)===i).slice(0,2)}function subjBadge(s){return `<span class="tag ${COLORS[s]}">${h(SUBSHORT[s])}</span>`}
+function progressBar(pct,sm=''){return `<div class="progress ${sm}"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`}
+function button(act,text,cls='secondary',extras=''){return `<button class="btn ${cls}" type="button" data-action="${act}" ${extras}>${text}</button>`}
+function runLabel(){return timer.running?'Pausar':'Iniciar'}
+function nav(to){view=to;drawer=false;modal=null;document.querySelector('.sidebar').classList.remove('open');document.querySelector('.mobile-overlay').classList.remove('visible');render();window.scrollTo({top:0,behavior:'instant'});}
+function gotoTrack(id){chosenTrack=id;nav('track')}
+function updateStatus(id,next){let p=state.progress[id]||{};if(next==='done'){p={...p,status:'done',studiedAt:p.studiedAt||today(),reviews:p.reviews||{}};}else if(next==='progress'){p={...p,status:'progress',studiedAt:null,reviews:{}};}else{p={status:'pending',studiedAt:null,reviews:{}};}state.progress[id]=p;persist();render(true)}
+function cycleStatus(id){let s=status(id);updateStatus(id,s==='pending'?'progress':s==='progress'?'done':'pending')}
+function logSession(minutes,type='study',questions=0){minutes=Math.max(0,Math.round(minutes));if(!minutes && !questions)return;state.logs.unshift({date:today(),minutes,type,questions});persist()}
+function toast(msg){let host=document.querySelector('#toasts');if(!host)return;let div=document.createElement('div');div.className='toast';div.textContent=msg;host.appendChild(div);setTimeout(()=>div.remove(),4200)}
+function showModal(kind){modal=kind;render(true)}
+function markReview(id,n){let p=state.progress[id];if(!p)return;p.reviews=p.reviews||{};p.reviews[n]=true;persist();render(true);toast('Revisão registrada. Bom trabalho!')}
+function renderedReviewDue(){let due=getDue();if(!due.length)return `<div class="empty">${icon('check','lg')}<div><strong>Nenhuma revisão vencida.</strong></div><div>Quando concluir assuntos, o sistema agenda revisões para 1, 7 e 30 dias depois (até a prova).</div></div>`;return due.slice(0,35).map(x=>`<div class="task"><div class="task-icon">${icon('repeat')}</div><div style="flex:1"><strong>${h(x.topic.title)}</strong><p>${subjBadge(x.topic.subject)} · Revisão de ${x.n===1?'24 horas':`${x.n} dias`} · prevista para ${dispDate(x.when)}</p></div>${button('review-done',`${icon('check','sm')} Revisado`,'soft sm',`data-id="${x.topic.id}" data-days="${x.n}"`)}</div>`).join('')}
+function hero(){let diff=getDaysLeft();return `<section class="hero"><div class="hero-copy"><div class="overline">${icon('spark','sm')} CONCURSO PÚBLICO · EDITAL Nº 02/2026 · FGV</div><h2>Um estudo de cada vez.<br>Mais perto da sua aprovação.</h2><p>GCM Salvador · Guarda Civil Municipal. Estude o edital, faça questões, revise seus erros e acompanhe cada conquista.</p></div><div class="hero-count"><strong>${diff<0?'✓':diff}</strong><div><span>${diff<0?'Prova realizada':diff===0?'É hoje!':'DIAS PARA A PROVA'}</span><small>17 de janeiro de 2027 · 08h às 12h30</small></div></div></section>`}function dashboard(){let o=getOverall(),due=getDue(),suggest=suggestedTracks(),acc=state.results.length?state.results[0].percent:null;return `${hero()}<section class="kpi-grid">
+ ${kpi('Edital concluído',`${o.done}<span style="font-size:14px;color:var(--text2)"> / ${o.all}</span>`,'book',`${o.started} em andamento`)}
+ ${kpi('Tempo nesta semana',`${weekMinutes()}<span style="font-size:14px;color:var(--text2)"> min</span>`,'clock',`Meta diária: ${state.dailyMinutes} min`)}
+ ${kpi('Revisões pendentes',String(due.length),'repeat',due.length?'Vamos manter a memória ativa':'Tudo em dia por enquanto')}
+ ${kpi('Último simulado',acc===null?'—':`${acc}%`,'trend',state.results.length?`${state.results[0].score}/${state.results[0].maximum} pontos objetivos`:'Ainda não realizado')}
+ </section><div class="grid-main"><div class="stack">
+ <article class="card"><div class="card-head"><div><h3>Plano de estudos de hoje</h3><p class="subhead">Atividades selecionadas conforme o dia da semana e os conteúdos pendentes.</p></div><button class="card-link" data-nav="today">Ver detalhes ${icon('arrow','sm')}</button></div>
+ ${suggest.length?suggest.map((tr,i)=>`<div class="task"><div class="task-icon">${icon(i===0?'book':'target')}</div><div style="flex:1"><strong>${h(tr.title)}</strong><p>${tr.topics.length} tópicos relacionados · teoria + questões</p></div>${button('open-track','Estudar','soft sm',`data-id="${tr.id}"`)}</div>`).join(''):'<div class="empty">Você marcou todos os tópicos como concluídos. Concentre-se nas revisões e simulados.</div>'}
+ <div class="task"><div class="task-icon">${icon('clipboard')}</div><div style="flex:1"><strong>Resolver ${state.dailyQuestions} questões</strong><p>Prática ativa com correção comentada.</p></div>${button('nav-quizzes','Praticar','soft sm')}</div><div class="task"><div class="task-icon">${icon('repeat')}</div><div style="flex:1"><strong>${due.length} revisões programadas</strong><p>Revisões de 24 horas, 7 e 30 dias.</p></div>${button('nav-reviews','Revisar','soft sm')}</div></article>
+ <article class="card"><div class="card-head"><div><h3>Progresso por disciplina</h3><p class="subhead">Cada tópico marcado como concluído atualiza seu avanço.</p></div><button class="card-link" data-nav="syllabus">Abrir edital ${icon('arrow','sm')}</button></div>${SUBS.map(s=>{let a=getSubCount(s);return `<div class="subject-row"><div class="flex between"><div><span class="subject-color ${COLORS[s]}"></span><span class="subject-name">${h(SUBSHORT[s])}</span><div class="subject-note" style="padding-left:18px">${a.done} de ${a.all} tópicos</div></div><strong>${a.pct}%</strong></div>${progressBar(a.pct)}</div>`}).join('')}</article>
+ </div><div class="stack"><article class="card"><div class="card-head"><div><h3>Meta diária</h3><p class="subhead">Seu ritmo importa mais que a quantidade de PDFs.</p></div>${icon('target','lg')}</div>
+ <div class="flex between small"><strong>Tempo de estudo</strong><span>${todayMinutes()} / ${state.dailyMinutes} min</span></div>${progressBar(Math.round(todayMinutes()/state.dailyMinutes*100))}
+ <div class="flex between small" style="margin-top:17px"><strong>Questões resolvidas</strong><span>${todayQuestions()} / ${state.dailyQuestions}</span></div>${progressBar(Math.round(todayQuestions()/state.dailyQuestions*100))}
+ <div class="separator"></div>${button('nav-focus',`${icon('timer','sm')} Começar sessão de foco`,'block')}
+ </article><article class="card"><div class="card-head"><div><h3>Próxima etapa</h3><p class="subhead">Acompanhe os comunicados oficiais.</p></div>${icon('calendar','lg')}</div>
+ <div class="info-strip"><strong>Prova em 17/01/2027</strong><div style="margin-top:6px">O local e o horário exatos devem ser conferidos no cartão do candidato.</div></div><p class="small muted">Acesse a página da banca para acompanhar editais e possíveis atualizações.</p><a class="btn secondary block" target="_blank" rel="noopener noreferrer" href="${APP_DATA.meta.boardUrl}">${icon('external','sm')} Site da FGV</a></article>
+ <article class="card"><div class="card-head"><h3>Método TQR</h3><span class="tiny-pill">Teoria · Questões · Revisão</span></div><div class="stack">${[['20 min','Estude um conceito essencial.'],['25 min','Resolva questões sem consulta.'],['10 min','Entenda e registre os erros.'],['5 min','Relembre sem olhar.']].map(([a,b],i)=>`<div class="flex"><div class="icon-round" style="width:35px;height:35px;font-size:11px;font-weight:800">${a.slice(0,2)}′</div><div><strong class="small">${b}</strong><div class="tiny muted">Etapa ${i+1}</div></div></div>`).join('')}</div></article></div></div>`}
+function kpi(title,val,ic,note){return `<article class="kpi"><div class="kpi-top"><span class="kpi-title">${h(title)}</span><div class="kpi-icon">${icon(ic)}</div></div><div class="kpi-value">${val}</div><div class="kpi-bottom">${h(note)}</div></article>`}
+function todayPage(){let suggested=suggestedTracks(),due=getDue();return `${head('Seu plano de hoje','Uma rota possível para hoje, sem aulas longas ou estudo duplicado.')}
+ <div class="grid-main"><div class="stack"><section class="card"><div class="card-head"><h3>Sequência recomendada</h3><span class="tag active">${h(longDate())}</span></div>
+ ${suggested.map((tr,i)=>`<div class="task"><div class="task-icon">${icon(i?'layers':'book')}</div><div style="flex:1"><strong>${i===0?'01':'02'} · ${h(tr.title)}</strong><p>${h(tr.summary)}</p><p>${tr.topics.filter(id=>status(id)==='done').length}/${tr.topics.length} tópicos concluídos</p></div>${button('open-track','Abrir','soft sm',`data-id="${tr.id}"`)}</div>`).join('')||'<div class="empty">Todo o edital está concluído. Revise seus erros.</div>'}
+ <div class="task"><div class="task-icon">${icon('clipboard')}</div><div style="flex:1"><strong>03 · Questões da banca e autorais</strong><p>Resolva pelo menos ${state.dailyQuestions} questões e analise cada erro.</p></div>${button('nav-quizzes','Treinar','soft sm')}</div>
+ <div class="task"><div class="task-icon">${icon('repeat')}</div><div style="flex:1"><strong>04 · Revisão espaçada</strong><p>${due.length} revisões pendentes.</p></div>${button('nav-reviews','Abrir','soft sm')}</div></section>
+ <section class="card"><div class="card-head"><h3>Registrar prática externa</h3></div><div class="form-row"><div class="field"><label for="log-min">Minutos estudados</label><input id="log-min" class="control" type="number" min="0" max="500" value="30"></div><div class="field"><label for="log-qs">Questões resolvidas</label><input id="log-qs" class="control" type="number" min="0" max="500" value="15"></div></div><div style="margin-top:13px">${button('log-activity',`${icon('check','sm')} Registrar atividade`)}</div><p class="tiny muted">Use este registro para exercícios feitos fora da plataforma. Use para registrar questões resolvidas fora da plataforma.</p></section></div>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Revisões para agora</h3></div>${renderedReviewDue()}</section><section class="card"><div class="card-head"><h3>Divisão de uma hora</h3></div><div class="stack">${[['20 min','Teoria focada'],['25 min','Questões sem consulta'],['10 min','Correção dos erros'],['5 min','Revisão ativa']].map(([a,b],i)=>`<div class="flex between"><strong>${a}</strong><span class="small muted">${b}</span></div>`).join('')}</div></section></div></div>`}
+function head(title,subtitle,action=''){return `<div class="page-head"><div><div class="eyebrow">GCM SALVADOR 2026/2027 · GUARDA CIVIL MUNICIPAL</div><h1>${h(title)}</h1><p>${h(subtitle)}</p></div>${action?`<div class="actions">${action}</div>`:''}</div>`}function trackPct(t){return Math.round(t.topics.filter(id=>status(id)==='done').length/t.topics.length*100)}
+function trackSubjects(t){return [...new Set(t.topics.map(id=>TOPICS.find(x=>x.id===id)?.subject))]}
+function tracksPage(){let items=TRACKS.filter(t=>(subjectFilter==='Todos'||trackSubjects(t).includes(subjectFilter))&&(t.title+' '+t.subtitle+' '+t.summary).toLowerCase().includes(trackQuery.toLowerCase()));return `${head('Trilhas integradas','Conteúdos repetidos entre disciplinas aparecem na mesma trilha — você estuda uma vez e pratica nos dois cadernos.')}
+ <div class="filter-row"><div class="search">${icon('search','sm')}<input id="track-search" placeholder="Buscar trilha ou tema..." value="${h(trackQuery)}" aria-label="Buscar trilhas"></div>${['Todos',...SUBS].map(s=>`<button class="filter-button ${subjectFilter===s?'active':''}" data-action="track-filter" data-sub="${h(s)}">${h(s==='Específicos'?'Específicos':s)}</button>`).join('')}</div>
+ <div class="track-grid">${items.map(t=>`<article class="track-card"><div class="track-index"><span class="tag">TRILHA ${h(t.id.slice(-2))}</span><span class="tiny muted">${t.topics.length} tópicos</span></div><div><h3>${h(t.title)}</h3><p>${h(t.subtitle)}</p></div><div class="flex" style="flex-wrap:wrap;gap:5px">${trackSubjects(t).map(s=>subjBadge(s)).join('')}</div>${progressBar(trackPct(t),'sm')}<div class="track-foot"><span>${trackPct(t)}% concluído</span>${button('open-track',`${trackPct(t)===100?'Revisar':'Abrir trilha'} ${icon('arrow','sm')}`,'soft sm',`data-id="${t.id}"`)}</div></article>`).join('')||'<div class="empty">Nenhuma trilha encontrada com esses filtros.</div>'}</div><p class="footnote">Trilhas organizadas a partir do conteúdo programático do Anexo II retificado. Os tópicos individuais continuam disponíveis no edital completo.</p>`}
+function topicStatusButton(t){let s=status(t.id),label=s==='done'?'Concluído':s==='progress'?'Em andamento':'Não iniciado';return `<button class="status-btn ${s==='done'?'done':s==='progress'?'progressing':''}" data-action="topic-cycle" data-id="${t.id}" title="Alterar status: não iniciado → em andamento → concluído">${s==='done'?icon('check','sm')+' ':''}${label}</button>`}
+function trackPage(){let tr=TRACKS.find(x=>x.id===chosenTrack)||TRACKS[0],topics=tr.topics.map(id=>TOPICS.find(x=>x.id===id));let cnt=topics.filter(t=>status(t.id)==='done').length;return `<div class="page-head"><div><button class="card-link" data-nav="tracks" style="padding:0;margin-bottom:7px">${icon('back','sm')} Todas as trilhas</button><div class="eyebrow">TRILHA ${h(tr.id.slice(-2))} · ESTUDO INTEGRADO</div></div></div>
+ <section class="detail-top"><div class="flex between"><span class="tag active">${topics.length} tópicos oficiais</span><span style="font-weight:800;color:var(--accent)">${cnt}/${topics.length}</span></div><h2>${h(tr.title)}</h2><p>${h(tr.summary)}</p><div style="margin-top:21px">${progressBar(trackPct(tr))}</div></section>
+ <div class="grid-main"><section class="card"><div class="card-head"><div><h3>Checklist do edital</h3><p class="subhead">Clique no status para avançar. Os assuntos aparecem apenas uma vez neste mapa.</p></div></div>
+ ${topics.map(t=>`<div class="topic-item"><span class="topic-id">${h(t.id)}</span><div class="topic-main"><strong>${h(t.title)}</strong><p class="topic-desc">${h(t.detail)}</p>${subjBadge(t.subject)}</div>${topicStatusButton(t)}</div>`).join('')}
+ </section><div class="stack"><section class="card"><div class="card-head"><h3>Resumo de estudo</h3></div><p class="small muted">${h(tr.summary)}</p><div class="learning-tip" style="margin:16px 0"><strong>Fique atento</strong><p style="margin:4px 0 0">${h(tr.tip)}</p></div>${button('nav-quizzes',`${icon('clipboard','sm')} Praticar com questões`,'block')}</section>
+ <section class="card"><div class="card-head"><h3>Minhas anotações</h3>${icon('edit')}</div><textarea class="control area note-area" data-note="${tr.id}" placeholder="Resuma com suas palavras, guarde uma pegadinha ou um exemplo...">${h(state.notes[tr.id]||'')}</textarea><p class="tiny muted">Salvo automaticamente neste navegador ao digitar.</p></section>
+ <section class="card"><div class="card-head"><h3>Onde praticar</h3></div>${trackSubjects(tr).map(s=>`<a class="resource" target="_blank" rel="noopener noreferrer" href="${APP_DATA.meta.tecUrls[s]}"><div class="resource-icon">${icon('external')}</div><div style="flex:1"><strong>${h(SUBSHORT[s])}</strong><small>Pesquisar questões</small></div></a>`).join('')}</section></div></div>`}
+function syllabusPage(){let filtered=TOPICS.filter(t=>(editFilter==='Todos'||editFilter===t.subject)&&(t.title+' '+t.detail+' '+t.section).toLowerCase().includes(editQuery.toLowerCase()));let o=getOverall();return `${head('Edital completo',`Os ${o.all} tópicos do conteúdo programático da GCM Salvador, com subtópicos e controle individual.`)}<div class="filter-row"><div class="search">${icon('search','sm')}<input id="edital-search" placeholder="Buscar lei, assunto ou palavra-chave..." value="${h(editQuery)}"></div>${['Todos',...SUBS].map(s=>`<button class="filter-button ${editFilter===s?'active':''}" data-action="edital-filter" data-sub="${h(s)}">${h(s)}</button>`).join('')}</div>
+ <div class="table-wrap"><table><thead><tr><th>Item</th><th>Disciplina / bloco</th><th>Assunto e abrangência</th><th>Andamento</th></tr></thead><tbody>${filtered.map(t=>`<tr><td><span class="tag">${h(t.id)}</span></td><td>${subjBadge(t.subject)}<div class="tiny muted" style="margin-top:7px">${h(t.section)}</div></td><td><div class="topic-title">${h(t.title)}</div><div class="topic-detail">${h(t.detail)}</div></td><td><select class="topic-status" data-topic-select="${t.id}" aria-label="Status de ${h(t.title)}"><option value="pending" ${status(t.id)==='pending'?'selected':''}>Não iniciado</option><option value="progress" ${status(t.id)==='progress'?'selected':''}>Em andamento</option><option value="done" ${status(t.id)==='done'?'selected':''}>Concluído</option></select></td></tr>`).join('')}</tbody></table></div>
+ <p class="footnote">Conteúdo reorganizado didaticamente a partir do programa da GCM Salvador. Consulte sempre a página oficial da FGV para retificações e atualizações.</p>`}
+function reviewsPage(){let done=TOPICS.filter(t=>status(t.id)==='done').length;return `${head('Revisões espaçadas','Revise em 24 horas, 7 dias e 30 dias após concluir cada conteúdo — respeitando a data da prova.')}
+ <div class="kpi-grid">${kpi('Conteúdos concluídos',done,'check','Liberam revisões programadas')}${kpi('Revisões pendentes',getDue().length,'repeat','Veja as atividades abaixo')}${kpi('Revisões realizadas',TOPICS.reduce((a,t)=>a+Object.values(state.progress[t.id]?.reviews||{}).filter(Boolean).length,0),'target','Repetição ativa')}${kpi('Tempo de hoje',`${todayMinutes()} min`,'clock','Continue no seu ritmo')}</div>
+ <section class="card"><div class="card-head"><div><h3>Fila de revisões</h3><p class="subhead">Questione-se antes de reler a teoria e refaça questões erradas.</p></div></div>${renderedReviewDue()}</section><p class="footnote">Revisões são geradas apenas quando um tópico é marcado como concluído. Etapas de revisão que ocorreriam depois da prova não são agendadas.</p>`}
+function quizConfig(){return `${head('Simulados e questões','Treine com questões autorais A–E. O simulado completo replica a distribuição objetiva da GCM: 70 questões, 1 ponto por questão.')}
+ <div class="grid-main"><section class="card"><div class="card-head"><div><h3>Iniciar treino</h3><p class="subhead">Questões autorais para prática, não são questões oficiais da FGV.</p></div>${icon('clipboard','lg')}</div><div class="form-row"><div class="field"><label for="quiz-mode">Quantidade de questões</label><select class="control" id="quiz-mode"><option value="10" ${quizMode==='10'?'selected':''}>10 · Treino rápido</option><option value="20" ${quizMode==='20'?'selected':''}>20 · Treino intermediário</option><option value="70" ${quizMode==='70'?'selected':''}>70 · Simulado completo</option></select></div><div class="field"><label for="quiz-sub">Matéria</label><select class="control" id="quiz-sub"><option value="Todas">Todas as disciplinas</option>${SUBS.map(s=>`<option value="${h(s)}" ${quizSubject===s?'selected':''}>${h(s)}</option>`).join('')}</select></div></div><p class="small muted">Faça sem consultar materiais. Você receberá correção comentada e o resultado ficará salvo localmente.</p>${button('quiz-start',`${icon('play','sm')} Começar simulado`,'block')}<p class="tiny muted">No modo de 70 questões, a plataforma usa a distribuição completa configurada para o edital.</p></section>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Distribuição da objetiva</h3></div>${[['Português',10],['RLM',10],['Informática',8],['Constitucional/Civil',10],['Penal/Processual Penal',7],['Administração/Políticas Públicas',5],['Área de Atuação',10],['Legislação',10]].map(([s,n])=>`<div class="subject-row"><div class="flex between"><span>${subjBadge(s)}</span><strong>${n} questões</strong></div></div>`).join('')}<div class="info-strip" style="margin-top:12px">Módulo I: 28 questões. Módulo II: 42. Mínimos cumulativos: 14 no Módulo I, 21 no Módulo II e 35 no total.</div></section>
+ <section class="card"><div class="card-head"><h3>Questões externas</h3></div>${SUBS.map(s=>`<div class="flex between" style="padding:7px 0"><span class="small">${h(SUBSHORT[s])}</span><a href="${APP_DATA.meta.tecUrls[s]}" target="_blank" rel="noopener noreferrer" class="text-link">Pesquisar ${icon('external','sm')}</a></div>`).join('')}</section></div></div>`}function shuffle(a){let ar=[...a];for(let i=ar.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ar[i],ar[j]]=[ar[j],ar[i]]}return ar}
+function startQuiz(){let total=Number(document.getElementById('quiz-mode')?.value||quizMode),s=document.getElementById('quiz-sub')?.value||'Todas';quizMode=String(total);quizSubject=s;let pool=s==='Todas'?Q:Q.filter(q=>q.subject===s);if(total===70){pool=Q}else{pool=shuffle(pool).slice(0,Math.min(total,pool.length));}quiz={questions:pool,answers:{},index:0,started:Date.now(),finished:false};quizResult=null;render()}
+function scoreQuiz(){if(!quiz)return;let rows=SUBS.map(s=>{let list=quiz.questions.filter(q=>q.subject===s),right=list.filter(q=>quiz.answers[q.id]===q.correct).length;return {subject:s,total:list.length,right,points:right*WEIGHTS[s],maximum:list.length*WEIGHTS[s]}}).filter(x=>x.total);let score=rows.reduce((n,x)=>n+x.points,0),maximum=rows.reduce((n,x)=>n+x.maximum,0),right=rows.reduce((n,x)=>n+x.right,0),spent=Math.max(1,Math.round((Date.now()-quiz.started)/60000));quizResult={date:today(),score,maximum,correct:right,total:quiz.questions.length,percent:Math.round(score/maximum*100),rows,spent,kind:'internal',questions:quiz.questions.map(x=>({...x,user:quiz.answers[x.id]??null}))};state.results.unshift({date:today(),score,maximum,correct:right,total:quiz.questions.length,percent:quizResult.percent,kind:'interno',details:rows});logSession(spent,'quiz',Object.keys(quiz.answers).length);persist();quiz=null;render();}
+function quizPage(){if(quizResult)return quizResults();if(!quiz)return quizConfig();let x=quiz.questions[quiz.index];let n=Object.keys(quiz.answers).length;return `${head('Simulado em andamento','Sem consulta: escolha a alternativa e siga no seu ritmo.',button('quiz-abandon','Encerrar sem salvar','secondary sm'))}
+ <div class="card"><div class="flex between"><span class="small muted">${n} de ${quiz.questions.length} respondidas</span><span class="tiny-pill">${quiz.questions.length===70?'Simulado completo em quantidade':'Treino autoral'}</span></div><div style="margin-top:12px">${progressBar(Math.round(n/quiz.questions.length*100))}</div></div><section class="question-card"><div class="question-counter"><span>${subjBadge(x.subject)}</span><span>QUESTÃO ${quiz.index+1} / ${quiz.questions.length} · ${WEIGHTS[x.subject]} ${WEIGHTS[x.subject]===1?'PONTO':'PONTOS'}</span></div><h3>${h(x.stem)}</h3>${x.options.map((a,i)=>`<button class="option ${quiz.answers[x.id]===i?'selected':''}" data-action="quiz-select" data-option="${i}"><span class="option-letter">${'ABCDE'[i]}</span>${h(a)}</button>`).join('')}
+ <div class="flex between" style="margin-top:22px;flex-wrap:wrap">${button('quiz-prev',`${icon('back','sm')} Anterior`,'secondary',quiz.index===0?'disabled':'')}${quiz.index===quiz.questions.length-1?button('quiz-finish',`${icon('check','sm')} Corrigir e finalizar`,'',n===0?'disabled':''):button('quiz-next',`Próxima ${icon('arrow','sm')}`)}</div><div class="quiz-pips">${quiz.questions.map((item,i)=>`<button title="Questão ${i+1}" aria-label="Ir para questão ${i+1}" class="${quiz.answers[item.id]!==undefined?'answered':''} ${quiz.index===i?'current':''}" data-action="quiz-jump" data-index="${i}">${i+1}</button>`).join('')}</div>
+ <p class="tiny muted">Questões elaboradas para esta plataforma com base nos temas do edital. Não são reproduções de provas da FGV.</p></section>`}
+function quizResults(){let r=quizResult;return `${head('Resultado do simulado','Você concluiu a sessão. Analise os erros antes de começar outra prova.',button('quiz-restart',`${icon('reset','sm')} Novo simulado`,'secondary'))}<div class="kpi-grid">${kpi('Aproveitamento',`${r.percent}%`,'target',`${r.correct} de ${r.total} acertos`)}${kpi('Pontuação',`${r.score}/${r.maximum}`,'chart','Pontuação da prova objetiva')}${kpi('Tempo registrado',`${r.spent} min`,'clock','Contabilizado nos estudos')}${kpi('Erros e omissões',`${r.total-r.correct}`,'alert','Reveja os comentários')}</div>
+ <div class="grid-main"><section class="card"><div class="card-head"><h3>Seu desempenho por matéria</h3></div>${r.rows.map(x=>`<div class="subject-row"><div class="flex between"><span>${subjBadge(x.subject)}</span><strong>${x.right}/${x.total} · ${x.points}/${x.maximum} pontos</strong></div>${progressBar(Math.round(x.right/x.total*100))}</div>`).join('')}<div class="info-strip" style="margin-top:18px">Este resultado é de um simulado autoral. Compare com a prova real quando tiver resolvido as 70 questões no formato completo.</div></section>
+ <section class="card"><div class="card-head"><h3>Próximo passo</h3></div><p class="small muted">Estude as justificativas das alternativas erradas. Depois, pratique os mesmos conteúdos com questões externas da FGV e de bancos de questões.</p>${button('nav-tracks',`${icon('book','sm')} Abrir trilhas`,'block')}<p class="tiny muted">Seu resultado foi salvo no histórico de desempenho.</p></section></div>
+ <section class="card" style="margin-top:19px"><div class="card-head"><div><h3>Correção comentada</h3><p class="subhead">Questões erradas e não respondidas aparecem primeiro.</p></div></div>${[...r.questions].sort((a,b)=>Number(a.user===a.correct)-Number(b.user===b.correct)).map((x,i)=>`<div class="review-answer"><div class="flex between"><span>${subjBadge(x.subject)}</span><span class="tag ${x.user===x.correct?'done':'review'}">${x.user===x.correct?'Acerto':'Revisar'}</span></div><h4 style="margin-top:9px">${h(x.stem)}</h4><p><strong>Sua resposta:</strong> <span class="${x.user===x.correct?'correct':'incorrect'}">${x.user===null?'Não respondida':`${'ABCDE'[x.user]} · ${h(x.options[x.user])}`}</span></p><p><strong>Correta:</strong> <span class="correct">${'ABCDE'[x.correct]} · ${h(x.options[x.correct])}</span></p><p><strong>Explicação:</strong> ${h(x.explanation)}</p></div>`).join('')}</section>`}
+function flashcardsPage(){let filtered=FLASH.map((f,i)=>({f,i})).filter(x=>flashFilter==='Todos'||x.f[2]===flashFilter);if(flashIndex>=filtered.length)flashIndex=0;let item=filtered[flashIndex];return `${head('Flashcards ativos','Clique no cartão, tente responder sem olhar e revele a explicação.')}
+ <div class="filter-row">${['Todos',...SUBS].map(s=>`<button class="filter-button ${flashFilter===s?'active':''}" data-action="flash-filter" data-sub="${h(s)}">${h(s)}</button>`).join('')}</div>
+ <div class="grid-main"><div class="stack"><div class="flex between"><strong>${flashIndex+1} de ${filtered.length}</strong><span class="tag done">${state.knownCards.length}/${FLASH.length} dominados</span></div>${item?`<button data-action="flash-reveal" class="flashcard ${flashReveal?'revealed':''}"><span class="flash-top">${flashReveal?'RESPOSTA':'PERGUNTA'} · ${h(item.f[2])}</span><span class="flash-question">${h(flashReveal?item.f[1]:item.f[0])}</span><span class="flash-hint">${flashReveal?'Clique para ver a pergunta':'Clique para revelar a resposta'}</span></button><div class="flex between" style="flex-wrap:wrap">${button('flash-prev',`${icon('back','sm')} Anterior`,'secondary')}${button('flash-known',`${icon('check','sm')} ${state.knownCards.includes(item.i)?'Dominado':'Marcar dominado'}`,'soft')}${button('flash-next',`Próximo ${icon('arrow','sm')}`,'secondary')}</div>`:'<div class="empty">Nenhum cartão nesta disciplina.</div>'}</div>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Como memorizar melhor</h3></div><p class="small muted">Leia a pergunta, formule a resposta de memória e só depois revele. Marque como dominado apenas quando conseguir explicar sem consulta.</p><div class="learning-tip">Revise novamente os cartões que ainda não domina, especialmente na semana da prova.</div></section><section class="card"><div class="card-head"><h3>Acompanhe seu domínio</h3></div>${progressBar(Math.round(state.knownCards.length/FLASH.length*100))}<p class="tiny muted">${state.knownCards.length} cartões dominados de ${FLASH.length}.</p></section></div></div>`}
+function writingPage(){let prompt=APP_DATA.prompts[chosenPrompt],text=state.writings[chosenPrompt]||'';let count=text.trim()?text.trim().split(/\s+/).length:0;return `${head('Caderno de erros','Centralize os erros que mais se repetem. Escreva o motivo do erro, a regra correta e como evitar a mesma pegadinha.')}
+ <div class="grid-main"><div class="stack"><section class="card"><div class="card-head"><h3>Registro por área</h3><span class="tag review">Revisão ativa</span></div><div class="field"><label for="writing-prompt">Escolha o caderno</label><select class="control" id="writing-prompt">${APP_DATA.prompts.map((p,i)=>`<option value="${i}" ${chosenPrompt===i?'selected':''}>${h(p[0])}</option>`).join('')}</select></div><div style="padding:20px;margin-top:15px;border-radius:14px;background:var(--surface2)"><div class="eyebrow">Como preencher</div><h3 style="font-size:20px;margin-top:8px">${h(prompt[0])}</h3><p class="small muted">${h(prompt[1])}</p></div><div class="field" style="margin-top:20px"><label for="writing-editor">Suas anotações</label><textarea class="control area" id="writing-editor" style="min-height:360px" placeholder="Questão/assunto:\nPor que eu errei:\nRegra correta:\nPegadinha da banca:\nQuando revisar:">${h(text)}</textarea></div><div class="flex between" style="margin-top:12px"><span id="writing-count" class="small muted">${count} palavras</span>${button('writing-done',`${icon('check','sm')} Registrar revisão concluída`,'soft')}</div><p class="tiny muted">O texto é salvo automaticamente neste navegador e entra no backup da plataforma.</p></section></div>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Checklist do erro</h3></div>${[['Identifique o assunto','Consigo dizer exatamente qual conteúdo gerou o erro?'],['Descubra a causa','Foi falta de teoria, interpretação, distração ou cálculo?'],['Escreva a regra','Consigo resumir a resposta correta em uma frase?'],['Refaça a questão','Consigo acertar novamente sem consultar?'],['Agende revisão','Vou rever este ponto em 24h, 7d e 30d?']].map(([title,desc])=>`<label class="task" style="cursor:pointer"><input type="checkbox" style="accent-color:var(--accent);margin-top:4px"><span><strong>${title}</strong><p>${desc}</p></span></label>`).join('')}</section>
+ <section class="card"><div class="card-head"><h3>Regra prática</h3></div><div class="learning-tip">Erro corrigido vale mais que questão apenas acertada por sorte. Use este caderno para descobrir padrões e revisar o que realmente derruba sua nota.</div></section></div></div>`}function timeDisplay(n){let m=Math.floor(Math.max(0,n)/60),s=Math.max(0,n)%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function focusPage(){return `${head('Modo foco','Um período de concentração e nenhuma distração. O tempo concluído entra no painel de desempenho.')}
+ <div class="grid-main"><div class="stack"><section class="timer-panel"><div class="eyebrow" style="color:#7eeac9">SESSÃO DE ESTUDOS</div><div class="small">Concentre-se no assunto escolhido</div><div class="timer-display" id="timer-text">${timeDisplay(timer.remaining)}</div><div class="timer-presets">${[15,25,40,60].map(m=>`<button class="${timer.duration===m*60?'active':''}" data-action="timer-preset" data-min="${m}">${m} min</button>`).join('')}</div><div class="flex" style="justify-content:center;margin-top:25px;flex-wrap:wrap">${button('timer-start',`${icon(timer.running?'pause':'play','sm')} ${runLabel()}`,'')}${button('timer-reset',`${icon('reset','sm')} Reiniciar`,'secondary')}${button('timer-finish',`${icon('check','sm')} Registrar tempo`,'secondary')}</div><p class="tiny" style="color:#b0d2d2;margin-top:23px">O cronômetro continua contando se você trocar de aba enquanto a página estiver aberta.</p></section></div><div class="stack"><section class="card"><div class="card-head"><h3>Plano TQR sugerido</h3></div>${[['20 minutos','Teoria curta'],['25 minutos','Resolver questões'],['10 minutos','Corrigir os erros'],['5 minutos','Recuperação ativa']].map(([n,t])=>`<div class="subject-row"><div class="flex between"><strong>${n}</strong><span class="small muted">${t}</span></div></div>`).join('')}</section><section class="card"><div class="card-head"><h3>Sua dedicação</h3></div><div class="flex between small"><span>Hoje</span><strong>${todayMinutes()} minutos</strong></div>${progressBar(Math.round(todayMinutes()/state.dailyMinutes*100))}<div class="flex between small" style="margin-top:17px"><span>Últimos 7 dias</span><strong>${weekMinutes()} minutos</strong></div></section></div></div>`}
+function statsPage(){let data=state.results,acts=activities(),hm=[];for(let i=20;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,m=acts[k]||0;hm.push({date:k,min:m,cls:m>=120?'l4':m>=60?'l3':m>=25?'l2':m>0?'l1':''})}let r=data[0];return `${head('Meu desempenho','Veja sua evolução e acompanhe os pontos que precisam de mais atenção.')}
+ <div class="kpi-grid">${kpi('Simulados registrados',data.length,'clipboard','Treinos internos + resultados externos')}${kpi('Último resultado',r?`${r.percent}%`:'—','trend',r?dispDate(r.date):'Nenhum simulado')}${kpi('Horas estudadas',`${(state.logs.reduce((n,l)=>n+(l.minutes||0),0)/60).toFixed(1).replace('.',',')}h`,'clock','Somente sessões registradas')}${kpi('Questões registradas',state.logs.reduce((n,l)=>n+(l.questions||0),0),'target','Prática realizada e anotada')}</div>
+ <div class="grid-main"><div class="stack"><section class="card"><div class="card-head"><div><h3>Mapa do edital</h3><p class="subhead">Concluídos por disciplina</p></div></div>${SUBS.map(s=>{let c=getSubCount(s);return `<div class="chart-line"><span class="label">${h(SUBSHORT[s])}</span>${progressBar(c.pct)}<span class="value">${c.pct}%</span></div>`}).join('')}</section>
+ <section class="card"><div class="card-head"><h3>Histórico de simulados</h3></div>${data.length?`<div class="table-wrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Acertos</th><th>Aproveitamento</th></tr></thead><tbody>${data.slice(0,30).map(r=>`<tr><td>${dispDate(r.date)}</td><td>${h(r.kind||'Treino')}</td><td>${r.score}/${r.maximum}</td><td><strong>${r.percent}%</strong></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Ainda não há simulados registrados. Comece um treino na aba Simulados.</div>'}</section></div>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Atividade · últimos 21 dias</h3></div><div class="activity-grid">${hm.map(x=>`<div class="activity-square ${x.cls}" title="${dispDate(x.date)} — ${x.min} minutos"></div>`).join('')}</div><div class="flex between tiny muted" style="margin-top:10px"><span>21 dias atrás</span><span>Hoje</span></div><p class="tiny muted">Cores mais intensas representam mais minutos de estudo registrados.</p></section>
+ <section class="card"><div class="card-head"><h3>Lançar simulado externo</h3></div><p class="small muted">Informe seus acertos por disciplina em uma prova impressa, na FGV ou em outro banco de questões.</p><div class="grid2">${[['m-pt','Português',10],['m-rlm','RLM',10],['m-inf','Informática',8],['m-cc','Constitucional/Civil',10],['m-pen','Penal/Processual Penal',7],['m-adm','Administração/Políticas Públicas',5],['m-area','Área de Atuação',10],['m-leg','Legislação',10]].map(([id,t,n])=>`<div class="field"><label for="${id}">${t} (0–${n})</label><input id="${id}" type="number" min="0" max="${n}" class="control" placeholder="Acertos"></div>`).join('')}</div><div style="margin-top:15px">${button('manual-save',`${icon('save','sm')} Salvar resultado`,'block')}</div></section></div></div>`}function resourcesPage(){let resources=[
+['FGV · GCM Salvador 2026','Edital, comunicados, resultados e informações oficiais',APP_DATA.meta.boardUrl],
+['Estatuto Geral das Guardas Municipais','Lei nº 13.022/2014',APP_DATA.meta.statuteUrl],
+['Lei Maria da Penha','Lei nº 11.340/2006','https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm'],
+['Lei de Drogas','Lei nº 11.343/2006','https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm'],
+['ECA','Lei nº 8.069/1990','https://www.planalto.gov.br/ccivil_03/leis/l8069.htm'],
+['Código de Trânsito Brasileiro','Lei nº 9.503/1997','https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm'],
+['Estatuto do Desarmamento','Lei nº 10.826/2003','https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm'],
+['Abuso de Autoridade','Lei nº 13.869/2019','https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm'],
+['Lei de Licitações','Lei nº 14.133/2021','https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm']
+];return `${head('Materiais e ajustes','Acesse recursos oficiais, personalize metas e faça backup do seu progresso.')}
+ <div class="grid-main"><section class="card"><div class="card-head"><div><h3>Links úteis</h3><p class="subhead">Fontes oficiais para conferir legislação e comunicados.</p></div></div>${resources.map(([title,desc,url])=>`<div class="resource"><div class="resource-icon">${icon('file')}</div><div style="flex:1"><a href="${h(url)}" rel="noopener noreferrer" target="_blank">${h(title)}</a><small>${h(desc)}</small></div>${icon('external','sm arr')}</div>`).join('')}<p class="tiny muted">Os links externos precisam de internet. O painel principal continua funcionando offline.</p></section>
+ <div class="stack"><section class="card"><div class="card-head"><h3>Personalizar metas</h3></div><div class="field"><label for="settings-min">Minutos de estudo por dia</label><input class="control" id="settings-min" type="number" min="10" max="600" value="${state.dailyMinutes}"></div><div class="field" style="margin-top:13px"><label for="settings-q">Questões por dia</label><input class="control" id="settings-q" type="number" min="1" max="300" value="${state.dailyQuestions}"></div><div style="margin-top:16px">${button('settings-save',`${icon('save','sm')} Salvar metas`,'block')}</div></section>
+ <section class="card"><div class="card-head"><h3>Seu progresso é seu</h3></div><p class="small muted">Marcações, caderno de erros, simulados e sessões ficam salvos neste navegador.</p>${!storageOk?'<div class="warn-strip">O navegador bloqueou o armazenamento local. Exporte seus dados antes de fechar.</div>':''}<div class="stack" style="margin-top:13px">${button('export',`${icon('download','sm')} Exportar backup (.json)`,'secondary block')}${button('import',`${icon('upload','sm')} Importar backup (.json)`,'secondary block')}<input type="file" id="import-file" accept=".json,application/json" style="display:none">${button('reset-all',`${icon('trash','sm')} Apagar meu progresso`,'danger block')}</div></section>
+ <section class="card"><div class="card-head"><h3>Sobre o projeto</h3></div><p class="small muted">Site pessoal e não oficial para acompanhamento da preparação da Guarda Civil Municipal de Salvador. Questões e flashcards internos são autorais.</p><p class="tiny muted">Nenhum dado é enviado a servidor. Exporte backups periódicos se usar mais de um dispositivo.</p></section></div></div>`}
+
+// Biblioteca expandida com aulas de fontes publicas e links originais do YouTube.
+const VIDEO_LIBRARY=[{"id":"OTm1DJggsMs","title":"Compreensão e interpretação de textos — foco FGV","subject":"Português","topicIds":["P01"],"channel":"Focus Concursos","description":"Interpretação de textos, ideia central, inferências e estilo de cobrança da FGV."},{"id":"-gedNvD3jjU","title":"Como a FGV cobra interpretação e reescrita de frases","subject":"Português","topicIds":["P01","P05"],"channel":"Qconcursos","description":"Aula focada no padrão da FGV para interpretação e reescrita."},{"id":"40O0NVne4ho","title":"Reescrita de frases nos concursos públicos","subject":"Português","topicIds":["P05"],"channel":"Professora Larissa Ataíde","description":"Manutenção de sentido, correção gramatical, conectivos, voz verbal e equivalência."},{"id":"OIMLF6PVqpg","title":"Equivalência de proposições — questões FGV","subject":"RLM","topicIds":["L02"],"channel":"Edital para Passar","description":"Equivalências, condicional, bicondicional, De Morgan e resolução de questões FGV."},{"id":"_R9dleuMybU","title":"Negação lógica com questão FGV","subject":"RLM","topicIds":["L01","L02"],"channel":"Prof. Francinário Oliveira","description":"Negação de proposições, quantificadores e interpretação de questões FGV."},{"id":"Die9b_zmJPE","title":"Windows 11 — aula resumo para concursos","subject":"Informática","topicIds":["I03"],"channel":"Thayná Concursos","description":"Windows 11, Explorador de Arquivos, atalhos, janelas e ferramentas cobradas em concursos."},{"id":"YIReg28EgZ4","title":"Excel — conceitos e funções para concursos","subject":"Informática","topicIds":["I07"],"channel":"Thayná Concursos","description":"Células, fórmulas, SOMA, MÉDIA, SE, referências e formatação."},{"id":"P5S9ryDFehE","title":"Microsoft Word para concursos públicos","subject":"Informática","topicIds":["I04","I06"],"channel":"Nova Concursos","description":"Formatação, atalhos, alinhamento e pontos recorrentes de Word em concursos."},{"id":"zroArE47SSg","title":"Princípios Fundamentais da República — Constitucional","subject":"Constitucional/Civil","topicIds":["C01"],"channel":"Escola de Concursados do Mario Tossan","description":"Fundamentos, objetivos e princípios das relações internacionais — arts. 1º a 4º da CF."},{"id":"xcLCUdSW__o","title":"Exercícios sobre Princípios Fundamentais","subject":"Constitucional/Civil","topicIds":["C01"],"channel":"Escola de Concursados do Mario Tossan","description":"Revisão prática com exercícios e pegadinhas sobre princípios fundamentais."},{"id":"QHuDZ280ZHg","title":"Processo Penal — Inquérito Policial","subject":"Penal/Processual Penal","topicIds":["D12"],"channel":"Cursos do Portal","description":"Conceito, características, instauração, prazos, indiciamento, arquivamento e questões."},{"id":"jEpW5XK-iJ4","title":"Teoria Geral da Administração — TGA","subject":"Administração/Políticas Públicas","topicIds":["A03"],"channel":"Prof. Marcelo Soares","description":"Taylor, Fayol, Weber, sistemas e questões de concursos."},{"id":"QgGTQQqkOWc","title":"Ciclo de Políticas Públicas — foco FGV","subject":"Administração/Políticas Públicas","topicIds":["A07","A08"],"channel":"Prof. Marcelo Soares","description":"Agenda, elaboração, formulação, implementação, execução, acompanhamento e avaliação com questões FGV."},{"id":"nnU_hFg2B_w","title":"Políticas Públicas — conceitos e ciclo","subject":"Administração/Políticas Públicas","topicIds":["A07","A08"],"channel":"adm.em1minuto","description":"Fundamentos e ciclo de políticas públicas em aula voltada à FGV."},{"id":"m6CXGfbYiW0","title":"Super revisão de Primeiros Socorros para concursos","subject":"Área de Atuação","topicIds":["T08"],"channel":"Prof. Estevão Aguiar • Concursos","description":"Avaliação inicial, RCP, hemorragias, engasgamento, fraturas, queimaduras e emergências."},{"id":"9VgsnAk1t_0","title":"Combate a Incêndio — Teoria do Fogo","subject":"Área de Atuação","topicIds":["T07"],"channel":"Jornada TV","description":"Fundamentos de prevenção e combate a incêndio, útil para o bloco operacional do edital."},{"id":"7eh4QfoqQts","title":"Lei 13.022/2014 — Estatuto das Guardas Municipais","subject":"Legislação","topicIds":["G12"],"channel":"Ser Aprovado - Concursos Públicos","description":"Princípios, competências, organização, estrutura e atribuições das Guardas Municipais."},{"id":"2kKfq68qVXo","title":"Lei Maria da Penha — aula completa e atualizada","subject":"Legislação","topicIds":["G01"],"channel":"Prof. Eriksen Almerão","description":"Aula completa da Lei 11.340/2006 voltada a concursos públicos."},{"id":"9cvUsxrZrBw","title":"Estatuto do Desarmamento — aula completa","subject":"Legislação","topicIds":["G07"],"channel":"Instituto Rodolfo Souza","description":"Porte, posse, registros, crimes e pontos recorrentes do Estatuto do Desarmamento."}];
+function videoData(){return [...VIDEO_LIBRARY,...(Array.isArray(state.videoCustom)?state.videoCustom:[])];}
+function youtubeId(raw){
+ try{
+  let u=new URL(raw.trim());let host=u.hostname.toLowerCase().replace(/^www\./,'');
+  let result='';
+  if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'){
+   if(u.pathname==='/watch')result=u.searchParams.get('v')||'';
+   else if(u.pathname.startsWith('/shorts/')||u.pathname.startsWith('/embed/')||u.pathname.startsWith('/live/'))result=u.pathname.split('/')[2]||'';
+  }else if(host==='youtu.be')result=u.pathname.split('/')[1]||'';
+  return /^[a-zA-Z0-9_-]{11}$/.test(result)?result:'';
+ }catch(e){return ''}
+}
+function videoPage(){
+ const watched=Array.isArray(state.videoWatched)?state.videoWatched:[];
+ const all=videoData();
+ const term=videoSearch.trim().toLocaleLowerCase('pt-BR');
+ const matchVideo=v=>(videoSubject==='Todos'||v.subject===videoSubject)&&(!term||[v.title,v.channel,v.description,v.subject,...(v.topicIds||[])].join(' ').toLocaleLowerCase('pt-BR').includes(term));
+ const filtered=all.filter(matchVideo);
+ const shown=showAllVideos||videoSubject!=='Todos'||term?filtered:filtered.slice(0,18);
+ const playing=all.find(v=>v.id===activeVideo);
+ const subjects=SUBS;
+ const getSearch=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent('GCM Salvador FGV aula concurso '+t.title);
+ const searchTopics=TOPICS.filter(t=>(videoSubject==='Todos'||t.subject===videoSubject)&&(!term||[t.title,t.detail,t.id,t.subject].join(' ').toLocaleLowerCase('pt-BR').includes(term)));
+ const personalCount=(Array.isArray(state.videoCustom)?state.videoCustom:[]).length;
+ const watchedCount=all.filter(v=>watched.includes(v.id)).length;
+ const groups=subjects.map(sub=>{const list=searchTopics.filter(t=>t.subject===sub);if(!list.length)return '';return `<details class="topic-video-group" ${videoSubject===sub?'open':''}><summary><b>${h(sub)}</b><span>${list.length} assuntos ${icon('chevron-down','sm')}</span></summary><div class="video-topic-grid">${list.map(t=>`<a target="_blank" rel="noopener noreferrer" class="video-topic-link" href="${getSearch(t)}"><span class="tiny muted">${h(t.id)}</span><strong>${h(t.title)}</strong><small>Encontrar videoaulas ${icon('external','sm')}</small></a>`).join('')}</div></details>`}).join('');
+ const localNotice=location.protocol==='file:'?`<div class="warn-strip" style="margin-bottom:18px"><strong>Player local:</strong> se o YouTube bloquear a reprodução, abra o site pelo arquivo <strong>INICIAR_SITE.bat</strong> do pacote ou use o botão “YouTube”.</div>`:''; return `${head('Videoaulas YouTube','Aulas gratuitas selecionadas para os principais blocos do edital, com player, filtros e acompanhamento. Os vídeos exigem internet; o restante do site funciona offline.')}${localNotice}
+ <section class="video-metrics"><div><strong>${all.length}</strong><span>Aulas salvas</span></div><div><strong>${TOPICS.length}</strong><span>Assuntos para pesquisar</span></div><div><strong>${watchedCount}</strong><span>Aulas concluídas</span></div><div><strong>${personalCount}</strong><span>Aulas adicionadas por você</span></div></section>
+ <section class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Biblioteca recomendada</h3><p class="subhead">Aulas públicas selecionadas para o edital da GCM Salvador. Você também pode adicionar suas próprias aulas.</p></div></div><div class="video-toolbar"><input class="control" id="video-search" type="search" aria-label="Filtrar aulas e assuntos" placeholder="Buscar por tema, título ou código do edital…" value="${h(videoSearch)}"><select class="control" id="video-subject" aria-label="Disciplina"><option value="Todos">Todas as disciplinas</option>${subjects.map(x=>`<option value="${h(x)}" ${videoSubject===x?'selected':''}>${h(x)}</option>`).join('')}</select></div>
+ ${playing?`<div class="video-playing"><div class="flex between" style="margin-bottom:12px"><h3 style="margin:0">${h(playing.title)}</h3><a class="text-link" href="https://www.youtube.com/watch?v=${playing.id}" target="_blank" rel="noopener noreferrer">Abrir no YouTube ${icon('external','sm')}</a></div><iframe class="video-player-frame" title="Aula: ${h(playing.title)}" src="https://www.youtube-nocookie.com/embed/${playing.id}?rel=0&modestbranding=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="tiny muted" style="margin:10px 0 0">Se o player não carregar ao abrir o HTML diretamente, use o iniciador local do pacote ou assista pelo botão acima.</p></div>`:''}
+ <div class="video-library-grid">${shown.map(v=>`<article class="video-lesson"><img class="video-thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Miniatura da aula: ${h(v.title)}" loading="lazy"><div class="eyebrow" style="margin-top:11px">${h(v.subject)} ${v.personal?'<span class="tag">Minha aula</span>':''}</div><h3>${h(v.title)}</h3><p class="meta">${h(v.channel)} · ${(v.topicIds||[]).map(h).join(' / ')||'Complementar'}</p><p class="small muted">${h(v.description)}</p><div class="video-actions"><button class="btn secondary" type="button" data-action="video-play" data-id="${v.id}">${icon('play','sm')} Assistir</button><a class="btn secondary" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">${icon('external','sm')} YouTube</a><button class="btn ${watched.includes(v.id)?'primary':'secondary'}" type="button" data-action="video-watched" data-id="${v.id}">${icon('check','sm')} ${watched.includes(v.id)?'Assistida':'Concluir'}</button></div>${v.personal?`<button class="video-delete" type="button" data-action="video-delete" data-id="${v.id}">Remover minha aula</button>`:''}</article>`).join('')||'<p class="muted">Nenhuma aula corresponde a este filtro.</p>'}</div></section>
+ <section class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Buscar aulas para cada assunto do edital</h3><p class="subhead">${searchTopics.length} assuntos disponíveis. Cada item abre uma pesquisa do YouTube; os resultados não são previamente verificados.</p></div></div>${groups||'<p class="muted">Nenhum assunto corresponde a esses filtros.</p>'}</section>
+ <section class="card"><div class="card-head"><div><h3>Adicionar uma videoaula</h3><p class="subhead">Cole um link do YouTube. A aula ficará salva junto com seu progresso neste navegador.</p></div></div><div class="video-add-form"><div class="field"><label for="video-add-url">Link do vídeo</label><input class="control" id="video-add-url" placeholder="https://www.youtube.com/watch?v=..." type="url"></div><div class="field"><label for="video-add-title">Nome da aula</label><input class="control" id="video-add-title" placeholder="Ex.: Lei 13.022/2014 — Estatuto das Guardas"></div><div class="field"><label for="video-add-subject">Disciplina</label><select class="control" id="video-add-subject">${subjects.map(x=>`<option value="${h(x)}">${h(x)}</option>`).join('')}</select></div><button class="btn primary" type="button" data-action="video-add">Adicionar aula</button></div><p class="tiny muted" style="margin-top:15px">O site usa links e o player oficial do YouTube; não hospeda nem baixa vídeos.</p></section>`}function page(){switch(view){case'dashboard':return dashboard();case'today':return todayPage();case'tracks':return tracksPage();case'track':return trackPage();case'syllabus':return syllabusPage();case'reviews':return reviewsPage();case'quizzes':return quizPage();case'flashcards':return flashcardsPage();case'videos':return videoPage();case'writing':return writingPage();case'focus':return focusPage();case'stats':return statsPage();case'resources':return resourcesPage();default:return dashboard()}}
+function overlay(){if(!modal)return'';return `<div class="modal-overlay" data-overlay="true"><div class="modal" role="dialog" aria-modal="true" aria-label="Confirmação"><h2>Apagar todo o progresso?</h2><p class="small muted">Isso elimina marcações, notas, textos, flashcards, cronogramas e resultados guardados neste navegador. Faça um backup se quiser preservar os dados.</p><div class="flex" style="justify-content:flex-end;flex-wrap:wrap">${button('modal-close','Cancelar','secondary')}${button('reset-confirm','Sim, apagar','danger')}</div></div></div>`}
+function render(preserveScroll=false){let scroll=window.scrollY;document.body.classList.toggle('dark',state.theme==='dark');const panel=document.getElementById('page');if(!panel)return;panel.innerHTML=page()+overlay();document.querySelector('#crumb-current').textContent=view==='track'?'Detalhes da trilha':LABELS[view]||'Visão geral';document.querySelectorAll('.nav-button').forEach(b=>{let active=b.dataset.nav===view||(view==='track'&&b.dataset.nav==='tracks');b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelector('#theme-button').innerHTML=icon(state.theme==='dark'?'sun':'moon');if(preserveScroll)window.scrollTo(0,scroll)}
+function setup(){let sidebar=document.querySelector('.side-scroll');sidebar.innerHTML=`<div class="nav-title">PREPARAÇÃO</div>${NAV.slice(0,9).map(([id,l,ic])=>`<button class="nav-button" data-nav="${id}">${icon(ic)} ${l} ${id==='reviews'?'<span class="nav-number" id="side-due">0</span>':''}</button>`).join('')}<div class="nav-title" style="margin-top:28px">ACOMPANHAMENTO</div>${NAV.slice(9).map(([id,l,ic])=>`<button class="nav-button" data-nav="${id}">${icon(ic)} ${l}</button>`).join('')}`;render();bind();updateSidebarDue();}
+function updateSidebarDue(){let s=document.querySelector('#side-due');if(s)s.textContent=String(getDue().length)}
+function doTimer(){if(!timer.running)return;let now=Date.now(),diff=Math.floor((now-timer.lastUpdate)/1000);if(diff<1)return;timer.remaining=Math.max(0,timer.remaining-diff);timer.lastUpdate+=diff*1000;let el=document.querySelector('#timer-text');if(el)el.textContent=timeDisplay(timer.remaining);if(timer.remaining<=0){timer.running=false;logSession(timer.duration/60,'focus');toast('Sessão de foco concluída e registrada.');if(view==='focus')render();}}
+function downloadJson(){let blob=new Blob([JSON.stringify({app:'gcm-salvador',exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gcm-salvador-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado!')}
+function downloadText(filename,text){let blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function bind(){document.addEventListener('click',ev=>{
+ let navEl=ev.target.closest('[data-nav]');if(navEl){nav(navEl.dataset.nav);return}
+ let el=ev.target.closest('[data-action]');if(!el){if(ev.target.matches('[data-overlay]')){modal=null;render(true)}return}let act=el.dataset.action;
+ if(act==='video-show-all'){showAllVideos=true;render(true);return}
+ if(act==='video-add'){
+  const raw=document.getElementById('video-add-url')?.value||'';
+  const id=youtubeId(raw);
+  const title=(document.getElementById('video-add-title')?.value||'').trim();
+  const subject=document.getElementById('video-add-subject')?.value||'Português';
+  if(!id){toast('Cole um link válido do YouTube.');return}
+  if(!title||title.length>160){toast('Informe um título de até 160 caracteres.');return}
+  if(videoData().some(v=>v.id===id)){toast('Essa aula já está na biblioteca.');return}
+  state.videoCustom=Array.isArray(state.videoCustom)?state.videoCustom:[];
+  state.videoCustom.push({id,title,subject,topicIds:[],channel:'Minha biblioteca',description:'Videoaula adicionada por você.',personal:true});
+  persist();videoSubject='Todos';videoSearch='';showAllVideos=true;render(true);toast('Videoaula adicionada à biblioteca.');return;
+ }
+ if(act==='video-delete'){
+  state.videoCustom=Array.isArray(state.videoCustom)?state.videoCustom:[];
+  state.videoCustom=state.videoCustom.filter(v=>v.id!==el.dataset.id);
+  if(activeVideo===el.dataset.id)activeVideo='';
+  persist();render(true);toast('Videoaula pessoal removida.');return;
+ }
+ if(act==='video-play'){if(!videoData().some(v=>v.id===el.dataset.id))return;activeVideo=el.dataset.id;render(true);document.querySelector('.video-player-frame')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(act==='video-watched'){if(!videoData().some(v=>v.id===el.dataset.id))return;state.videoWatched=Array.isArray(state.videoWatched)?state.videoWatched:[];state.videoWatched=state.videoWatched.includes(el.dataset.id)?state.videoWatched.filter(x=>x!==el.dataset.id):[...state.videoWatched,el.dataset.id];persist();render(true);toast('Acompanhamento da videoaula atualizado.');return}
+ if(act==='open-track'){gotoTrack(el.dataset.id);return}
+ if(act.startsWith('nav-')){nav(act.slice(4));return}
+ if(act==='topic-cycle'){cycleStatus(el.dataset.id);updateSidebarDue();return}
+ if(act==='review-done'){markReview(el.dataset.id,Number(el.dataset.days));updateSidebarDue();return}
+ if(act==='track-filter'){subjectFilter=el.dataset.sub;render(true);return}
+ if(act==='edital-filter'){editFilter=el.dataset.sub;render(true);return}
+ if(act==='log-activity'){let m=Number(document.querySelector('#log-min')?.value),qs=Number(document.querySelector('#log-qs')?.value);if(!Number.isInteger(m)||!Number.isInteger(qs)||m<0||qs<0||m>500||qs>500||m+qs===0){toast('Informe quantidades válidas de minutos e questões.');return}logSession(m,'tec',qs);render(true);toast('Prática registrada no painel.');return}
+ if(act==='quiz-start'){startQuiz();return}
+ if(act==='quiz-select'){if(!quiz)return;quiz.answers[quiz.questions[quiz.index].id]=Number(el.dataset.option);render(true);return}
+ if(act==='quiz-next'){if(quiz){quiz.index=Math.min(quiz.questions.length-1,quiz.index+1);render(true)}return}
+ if(act==='quiz-prev'){if(quiz){quiz.index=Math.max(0,quiz.index-1);render(true)}return}
+ if(act==='quiz-jump'){if(quiz){quiz.index=Number(el.dataset.index);render(true)}return}
+ if(act==='quiz-finish'){scoreQuiz();return}
+ if(act==='quiz-abandon'){if(confirm('Abandonar este simulado sem registrar pontuação?')){quiz=null;render(true)}return}
+ if(act==='quiz-restart'){quizResult=null;render(true);return}
+ if(act==='flash-filter'){flashFilter=el.dataset.sub;flashIndex=0;flashReveal=false;render(true);return}
+ if(act==='flash-reveal'){flashReveal=!flashReveal;render(true);return}
+ if(act==='flash-prev'||act==='flash-next'){let n=FLASH.filter(x=>flashFilter==='Todos'||x[2]===flashFilter).length;flashIndex=(flashIndex+(act==='flash-next'?1:-1)+n)%n;flashReveal=false;render(true);return}
+ if(act==='flash-known'){let list=FLASH.map((f,i)=>({f,i})).filter(x=>flashFilter==='Todos'||x.f[2]===flashFilter);let key=list[flashIndex]?.i;if(key!==undefined){state.knownCards=state.knownCards.includes(key)?state.knownCards.filter(x=>x!==key):[...state.knownCards,key];persist();render(true)}return}
+ if(act==='writing-done'){let txt=state.writings[chosenPrompt]||'';if(txt.trim().length<40){toast('Registre pelo menos uma anotação antes de concluir a revisão.');return}state.logs.unshift({date:today(),minutes:0,type:'writing',questions:0});persist();render(true);toast('Revisão do caderno registrada.');return}
+ if(act==='timer-preset'){if(timer.running){toast('Pause o cronômetro antes de alterar a duração.');return}timer.duration=Number(el.dataset.min)*60;timer.remaining=timer.duration;render(true);return}
+ if(act==='timer-start'){timer.running=!timer.running;timer.lastUpdate=Date.now();render(true);return}
+ if(act==='timer-reset'){timer.running=false;timer.remaining=timer.duration;render(true);return}
+ if(act==='timer-finish'){let spent=Math.floor((timer.duration-timer.remaining)/60);if(spent<1){toast('Estude ao menos um minuto antes de registrar.');return}logSession(spent,'focus');timer.running=false;timer.remaining=timer.duration;render(true);toast(`${spent} minutos registrados no painel.`);return}
+ if(act==='manual-save'){let defs=[['m-pt',10],['m-rlm',10],['m-inf',8],['m-cc',10],['m-pen',7],['m-adm',5],['m-area',10],['m-leg',10]];let vals=defs.map(([id,max])=>{let raw=document.querySelector('#'+id)?.value;return {n:Number(raw),max,empty:raw===''||raw===undefined}});if(vals.some(x=>x.empty||!Number.isInteger(x.n)||x.n<0||x.n>x.max)){toast('Preencha os oito campos com números inteiros dentro dos limites.');return}let points=vals.reduce((sum,x)=>sum+x.n,0);state.results.unshift({date:today(),score:points,maximum:70,percent:Math.round(points/70*100),correct:points,total:70,kind:'externo'});persist();render(true);toast('Resultado do simulado salvo.');return}
+ if(act==='settings-save'){let m=Number(document.querySelector('#settings-min')?.value),q=Number(document.querySelector('#settings-q')?.value);if(!Number.isInteger(m)||!Number.isInteger(q)||m<10||m>600||q<1||q>300){toast('Insira metas válidas: 10–600 minutos e 1–300 questões.');return}state.dailyMinutes=m;state.dailyQuestions=q;persist();render(true);toast('Metas atualizadas.');return}
+ if(act==='export'){downloadJson();return}
+ if(act==='import'){let file=document.querySelector('#import-file');file?.click();return}
+ if(act==='reset-all'){showModal('reset');return}
+ if(act==='modal-close'){modal=null;render(true);return}
+ if(act==='reset-confirm'){state=structuredClone(DEFAULT);persist();quiz=null;quizResult=null;modal=null;render();toast('Progresso local zerado.');return}
+ });
+ document.addEventListener('change',ev=>{let el=ev.target;if(el.matches('[data-topic-select]')){updateStatus(el.dataset.topicSelect,el.value);updateSidebarDue();return}if(el.id==='video-subject'){videoSubject=el.value;render(true);return}if(el.id==='quiz-mode'){quizMode=el.value;return}if(el.id==='quiz-sub'){quizSubject=el.value;return}if(el.id==='writing-prompt'){chosenPrompt=Number(el.value);render(true);return}if(el.id==='import-file'&&el.files?.length){let file=el.files[0];file.text().then(raw=>{try{let d=JSON.parse(raw);if(d.app!=='gcm-salvador'||!d.data||typeof d.data!=='object'||Array.isArray(d.data))throw new Error('Backup não reconhecido');let p=d.data;if(!p.progress||!Array.isArray(p.logs)||!Array.isArray(p.results)||!p.notes||!p.writings)throw new Error('Dados incompletos');if(!confirm('Substituir seu progresso atual pelos dados do backup?'))return;state={...structuredClone(DEFAULT),...p};persist();render();toast('Backup importado com sucesso.')}catch(err){toast('Falha na importação: '+err.message)}}).catch(()=>toast('Não foi possível ler o arquivo.'));return}});
+ document.addEventListener('input',ev=>{let el=ev.target;if(el.id==='video-search'){videoSearch=el.value;let pos=el.selectionStart;render(true);let e=document.querySelector('#video-search');e?.focus();e?.setSelectionRange(pos,pos);return}if(el.id==='track-search'){trackQuery=el.value;let pos=el.selectionStart;render(true);let s=document.querySelector('#track-search');s?.focus();s?.setSelectionRange(pos,pos);return}if(el.id==='edital-search'){editQuery=el.value;let pos=el.selectionStart;render(true);let s=document.querySelector('#edital-search');s?.focus();s?.setSelectionRange(pos,pos);return}if(el.matches('[data-note]')){state.notes[el.dataset.note]=el.value;persist();return}if(el.id==='writing-editor'){state.writings[chosenPrompt]=el.value;persist();let m=el.value.trim()?el.value.trim().split(/\s+/).length:0;let label=document.querySelector('#writing-count');if(label)label.textContent=m+' palavras';return}});
+ document.querySelector('#theme-button').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';persist();render(true)});
+ document.querySelector('#mobile-menu').addEventListener('click',()=>{document.querySelector('.sidebar').classList.toggle('open');document.querySelector('.mobile-overlay').classList.toggle('visible')});
+ document.querySelector('.mobile-overlay').addEventListener('click',()=>{document.querySelector('.sidebar').classList.remove('open');document.querySelector('.mobile-overlay').classList.remove('visible')});
+ setInterval(doTimer,300);
+ window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&modal){modal=null;render(true)}});
+}
+setup();
+})();
+</script>
+</body>
+</html>
